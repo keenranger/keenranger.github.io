@@ -1,25 +1,36 @@
 ---
 import Base from "../layouts/Base.astro";
+import HealthDropPreview from "../components/HealthDropPreview.astro";
 ---
 
-<Base title="Home">
-  <section class="hero">
-    <div class="eyebrow">AI systems &middot; runtime &middot; deployment</div>
-    <h1>Hankyeol Kyung</h1>
-    <p class="hero-lede">
-      I'm an AI/agent engineer building practical systems for memory,
-      runtime, and human-AI collaboration, systems that have to survive real
-      workflows, not only demos.
-    </p>
-    <p class="hero-lede muted">
-      I work on <a href="https://asleep.ai" target="_blank" rel="noopener">SleepHub at Asleep</a>,
-      on agent infrastructure, and on a markdown-first knowledge system that
-      turns private context into a public layer.
-    </p>
+<Base title="Home" wide>
+  <section class="hero home-hero">
+    <div class="hero-copy">
+      <div class="eyebrow">AI systems &middot; runtime &middot; deployment</div>
+      <h1>Hankyeol Kyung</h1>
+      <p class="hero-lede">
+        I'm an AI/agent engineer building practical systems for memory,
+        runtime, and human-AI collaboration, systems that have to survive real
+        workflows, not only demos.
+      </p>
+      <p class="hero-lede muted">
+        I work on <a href="https://asleep.ai" target="_blank" rel="noopener">SleepHub at Asleep</a>,
+        on agent infrastructure, and on a markdown-first knowledge system that
+        turns private context into a public layer.
+      </p>
+      <div class="actions">
+        <a class="button button-primary" href="/projects">Explore my projects</a>
+        <a class="button button-secondary" href="/writing">Read my writing</a>
+      </div>
+    </div>
+    <div class="home-product">
+      <HealthDropPreview />
+      <a class="product-link" href="/healthdrop/">Meet HealthDrop <span aria-hidden="true">↗</span></a>
+    </div>
   </section>
 
-  <section class="section">
-    <span class="section-label">Current focus</span>
+  <section class="section focus-section">
+    <h2 class="section-label">Current focus</h2>
     <ul class="now-list">
       <li>
         <strong>Ambient AI that earns its place.</strong> Building bedside and
@@ -37,57 +48,59 @@ import Base from "../layouts/Base.astro";
   </section>
 
   <section class="section">
-    <span class="section-label">What I'm building</span>
+    <h2 class="section-label">What I'm building</h2>
     <p class="section-intro">
       Three primary threads, all variations on the same question: what does it
       look like when AI systems become durable collaborators instead of clever demos?
     </p>
 
-    <div class="project-card">
-      <h3><a href="/projects#sleephub">SleepHub</a></h3>
-      <p>
-        Ambient, bedside AI for autonomous sleep coaching and tracking. Device
-        integration, sleep analysis pipelines, and insight delivery &mdash; the
-        anchor of my applied AI work.
-      </p>
-    </div>
+    <div class="project-grid">
+      <div class="project-card">
+        <h3><a href="/projects#sleephub">SleepHub</a></h3>
+        <p>
+          Ambient, bedside AI for autonomous sleep coaching and tracking. Device
+          integration, sleep analysis pipelines, and insight delivery &mdash; the
+          anchor of my applied AI work.
+        </p>
+      </div>
 
-    <div class="project-card">
-      <h3><a href="/projects#knowledge-os">Knowledge OS</a></h3>
-      <p>
-        A markdown-first personal operating system for memory, retrieval, and
-        public expression. Agents operate over explicit, file-based context
-        rather than opaque memory. This site is derived from it.
-      </p>
-    </div>
+      <div class="project-card">
+        <h3><a href="/projects#knowledge-os">Knowledge OS</a></h3>
+        <p>
+          A markdown-first personal operating system for memory, retrieval, and
+          public expression. Agents operate over explicit, file-based context
+          rather than opaque memory. This site is derived from it.
+        </p>
+      </div>
 
-    <div class="project-card">
-      <h3><a href="/projects#agent-infra">Agent infrastructure</a></h3>
-      <p>
-        Runtime correctness, memory continuity, and workflow tooling for
-        human-AI collaboration. Multi-agent orchestration and guardrails
-        encoded into the development environment itself.
-      </p>
-    </div>
+      <div class="project-card">
+        <h3><a href="/projects#agent-infra">Agent infrastructure</a></h3>
+        <p>
+          Runtime correctness, memory continuity, and workflow tooling for
+          human-AI collaboration. Multi-agent orchestration and guardrails
+          encoded into the development environment itself.
+        </p>
+      </div>
 
-    <div class="project-card">
-      <h3><a href="/projects#patient-family-sharing">Patient&ndash;family record sharing</a></h3>
-      <p>
-        An early exploration: a lightweight digital health layer where a
-        patient records what a hospital visit left them with &mdash; schedules,
-        instructions, preparation items &mdash; and chooses to share it with a
-        family member or care companion they designate. Scoped to record
-        sharing, preparation, and communication outside the hospital.
-      </p>
-    </div>
+      <div class="project-card">
+        <h3><a href="/projects#patient-family-sharing">Patient&ndash;family record sharing</a></h3>
+        <p>
+          An early exploration: a lightweight digital health layer where a
+          patient records what a hospital visit left them with &mdash; schedules,
+          instructions, preparation items &mdash; and chooses to share it with a
+          family member or care companion they designate. Scoped to record
+          sharing, preparation, and communication outside the hospital.
+        </p>
+      </div>
 
-    <p style="margin-top: 1rem;">
+    </div>
+    <p class="section-link">
       <a class="arrow-link" href="/projects">See all projects</a>
     </p>
   </section>
 
   <section class="section">
-    <span class="section-label">What I believe</span>
+    <h2 class="section-label">What I believe</h2>
     <ol class="belief-list">
       <li>
         <span class="num">01</span>
@@ -111,13 +124,13 @@ import Base from "../layouts/Base.astro";
         </div>
       </li>
     </ol>
-    <p style="margin-top: 1.25rem;">
+    <p class="section-link">
       <a class="arrow-link" href="/direction">Read more on where this is going</a>
     </p>
   </section>
 
   <section class="section">
-    <span class="section-label">Where to go next</span>
+    <h2 class="section-label">Where to go next</h2>
     <div class="entry-grid">
       <a class="entry-card" href="/projects">
         <strong>Projects</strong>

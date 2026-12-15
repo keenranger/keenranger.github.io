@@ -2,11 +2,13 @@
 interface Props {
   title: string;
   description?: string;
+  wide?: boolean;
 }
 
 const {
   title,
   description = 'Hankyeol Kyung, AI/agent engineer building practical systems for memory, runtime, deployment, and human-AI collaboration.',
+  wide = false,
 } = Astro.props;
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 const canonicalUrl = new URL(currentPath, Astro.site);
@@ -16,6 +18,7 @@ const ogTitle = title === 'Hankyeol Kyung' ? title : `${title} | Hankyeol Kyung`
 const nav = [
   { href: '/', label: 'Home' },
   { href: '/projects', label: 'Projects' },
+  { href: '/healthdrop', label: 'HealthDrop' },
   { href: '/writing', label: 'Writing' },
   { href: '/direction', label: 'Direction' },
   { href: '/about', label: 'About' },
@@ -46,12 +49,13 @@ function isActive(href: string) {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImageUrl} />
     <meta name="twitter:creator" content="@hankyeolkyung" />
-    <meta name="theme-color" content="#fafafa" />
+    <meta name="theme-color" content="#ffffff" />
     <title>{ogTitle}</title>
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
-  <body>
+  <body class:list={[{ 'wide-layout': wide }]}>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <header>
       <a href="/" class="site-name">Hankyeol Kyung</a>
       <nav aria-label="Primary">
@@ -60,7 +64,7 @@ function isActive(href: string) {
         ))}
       </nav>
     </header>
-    <main>
+    <main id="main-content" tabindex="-1">
       <slot />
     </main>
     <footer>
