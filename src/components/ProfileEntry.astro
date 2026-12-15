@@ -1,0 +1,71 @@
+---
+interface Props {
+  name: string;
+  image: string;
+  url: string;
+  period?: string;
+  detail?: string;
+}
+
+const { name, image, url, period, detail } = Astro.props;
+---
+
+<div class="entry">
+  <div class="mark">
+    <img src={`/profile/${image}`} alt="" width="52" height="52" />
+  </div>
+  <div>
+    <div class="heading">
+      <h3><a href={url}>{name}</a></h3>
+      {period && <span>{period}</span>}
+    </div>
+    {detail && <div class="detail">{detail}</div>}
+    <slot />
+  </div>
+</div>
+
+<style>
+  .entry {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+  .entry + .entry { margin-top: 24px; }
+  .mark {
+    overflow: hidden;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 0 0 1px var(--color-border);
+    margin-top: 3px;
+  }
+  img { display: block; object-fit: contain; }
+  [src$="korea.gif"] { padding: 5px; }
+  [src$="nu.png"] {
+    /* Frame the crest from the university's horizontal wordmark. */
+    object-fit: cover;
+    object-position: left center;
+    transform: scale(2.35);
+    transform-origin: 5% center;
+  }
+  [src$="dots.png"] { background: #17191b; padding: 8px; }
+  .heading { display: flex; align-items: baseline; gap: 2px 12px; flex-wrap: wrap; justify-content: space-between; }
+  h3 { font-size: 18px; letter-spacing: -0.35px; margin: 0; }
+  h3 a { color: var(--color-text); text-decoration: none; }
+  h3 a:hover { text-decoration: underline; color: var(--color-link); }
+  .heading span { font-size: 14px; font-variant-numeric: tabular-nums; }
+  .detail { margin-top: 2px; color: var(--color-text); font-weight: 500; }
+  @media (max-width: 540px) {
+    .entry { grid-template-columns: 42px minmax(0, 1fr); gap: 12px; }
+    img { width: 42px; height: 42px; }
+    .heading { flex-direction: column; }
+    .heading span { font-size: 13px; }
+  }
+  @media print {
+    .mark { display: none; }
+    .entry { display: block; break-inside: avoid; }
+    .entry + .entry { margin-top: 10pt; }
+    h3 { font-size: 12pt; }
+    .heading span { font-size: 10pt; }
+  }
+</style>

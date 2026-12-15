@@ -1,29 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
+import { profiles } from '../data/profile';
 ---
 
-<Base
-  title="Links"
-  description="Find Hankyeol Kyung across GitHub, X, and Asleep."
->
-  <section class="hero">
-    <div class="eyebrow">Links</div>
-    <h1>Public surfaces</h1>
-    <p class="hero-lede">A few reliable places to find my work, writing, and day-job context.</p>
-  </section>
-
+<Base title="Links" description="Hankyeol Kyung on GitHub, LinkedIn, ORCID and X.">
+  <h1>Links</h1>
+  <p class="subtitle">Find my code, professional profile and research.</p>
   <div class="links-list">
-    <a href="https://github.com/keenranger" rel="me">
-      GitHub
-      <span class="desc">Code, experiments, and the practical systems layer</span>
-    </a>
-    <a href="https://x.com/hankyeolkyung" rel="me">
-      X / Twitter
-      <span class="desc">Short-form thoughts on agents, products, and what I'm noticing</span>
-    </a>
-    <a href="https://asleep.ai">
-      Asleep
-      <span class="desc">Where I work on ambient AI and SleepHub</span>
-    </a>
+    {profiles.map(({ name, url, label }) => (
+      <a href={url} rel="me">{name}<span class="desc">{label}</span></a>
+    ))}
+    <a href="https://www.asleep.ai/en/home">Asleep<span class="desc">Where I work on SleepHub</span></a>
   </div>
 </Base>

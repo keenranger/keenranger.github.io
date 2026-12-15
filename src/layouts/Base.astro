@@ -1,4 +1,6 @@
 ---
+import { profiles } from '../data/profile';
+
 interface Props {
   title: string;
   description?: string;
@@ -7,7 +9,7 @@ interface Props {
 
 const {
   title,
-  description = 'Hankyeol Kyung, AI/agent engineer building practical systems for memory, runtime, deployment, and human-AI collaboration.',
+  description = 'Hankyeol Kyung (경한결), AI engineer in Seoul. Sleep technology at Asleep, AI agents, and research in indoor positioning.',
   wide = false,
 } = Astro.props;
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
@@ -16,12 +18,9 @@ const socialImageUrl = new URL('/og-image.svg', Astro.site);
 const ogTitle = title === 'Hankyeol Kyung' ? title : `${title} | Hankyeol Kyung`;
 
 const nav = [
-  { href: '/', label: 'Home' },
+  { href: '/', label: 'Profile' },
   { href: '/projects', label: 'Projects' },
-  { href: '/healthdrop', label: 'HealthDrop' },
   { href: '/writing', label: 'Writing' },
-  { href: '/direction', label: 'Direction' },
-  { href: '/about', label: 'About' },
 ];
 
 function isActive(href: string) {
@@ -43,7 +42,7 @@ function isActive(href: string) {
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content="Hankyeol Kyung" />
     <meta property="og:image" content={socialImageUrl} />
-    <meta property="og:image:alt" content="Hankyeol Kyung, AI/agent engineer building practical systems for memory, runtime, deployment, and human-AI collaboration." />
+    <meta property="og:image:alt" content="Hankyeol Kyung, AI engineer working on sleep technology and AI agents." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={ogTitle} />
     <meta name="twitter:description" content={description} />
@@ -53,40 +52,66 @@ function isActive(href: string) {
     <title>{ogTitle}</title>
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline>
+      let theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      try {
+        const saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') theme = saved;
+      } catch { /* Storage is optional. */ }
+      document.documentElement.dataset.theme = theme;
+      document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#15191f' : '#ffffff';
+    </script>
   </head>
-  <body class:list={[{ 'wide-layout': wide }]}>
+  <body class:list={[{ 'wide-layout': wide, 'profile-layout': currentPath === '/' }]}>
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header>
-      <a href="/" class="site-name">Hankyeol Kyung</a>
+      <a href="/" class="site-name" aria-label="keenranger home">
+        <img src="/favicon.svg" alt="" width="30" height="30" />
+        <span>keenranger</span>
+      </a>
       <nav aria-label="Primary">
         {nav.map(({ href, label }) => (
-          <a href={href} class:list={[{ active: isActive(href) }]} aria-current={isActive(href) ? 'page' : undefined}>{label}</a>
+          <a href={href} aria-current={isActive(href) ? 'page' : undefined}>{label}</a>
         ))}
       </nav>
+      <button id="theme-toggle" type="button" aria-label="Dark mode" hidden>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="moon" d="M21 13A9 9 0 0 1 11 3a8 8 0 0 0 10 10Z" />
+          <g class="sun">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+          </g>
+        </svg>
+      </button>
     </header>
     <main id="main-content" tabindex="-1">
       <slot />
     </main>
     <footer>
-      <div>
-        <div class="footer-title">Navigate</div>
-        <div class="footer-links">
-          <a href="/projects">Projects</a>
-          <a href="/writing">Writing</a>
-          <a href="/direction">Direction</a>
-          <a href="/about">About</a>
-          <a href="/links">Links</a>
-        </div>
-      </div>
-      <div>
-        <div class="footer-title">Elsewhere</div>
-        <div class="footer-links">
-          <a href="https://github.com/keenranger">GitHub</a>
-          <a href="https://x.com/hankyeolkyung">X</a>
-          <a href="https://asleep.ai">Asleep</a>
-        </div>
+      <span>© {new Date().getFullYear()} Hankyeol Kyung</span>
+      <div class="footer-links">
+        <a href="/about/">About</a>
+        <a href="/direction/">Direction</a>
+        <a href="/healthdrop/">HealthDrop</a>
+        <a href="/links/">Links</a>
+        {profiles.slice(0, 2).map(({ name, url }) => <a href={url} rel="me">{name}</a>)}
       </div>
     </footer>
+    <script>
+      const toggle = document.querySelector<HTMLButtonElement>('#theme-toggle')!;
+      const root = document.documentElement;
+      toggle.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+      toggle.hidden = false;
+      toggle.addEventListener('click', () => {
+        const dark = root.dataset.theme !== 'dark';
+        root.dataset.theme = dark ? 'dark' : 'light';
+        document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!.content = dark ? '#15191f' : '#ffffff';
+        toggle.setAttribute('aria-pressed', String(dark));
+        try {
+          localStorage.setItem('theme', root.dataset.theme);
+        } catch { /* Keep the current page usable without storage. */ }
+      });
+    </script>
   </body>
 </html>
 

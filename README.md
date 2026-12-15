@@ -1,20 +1,10 @@
 # keenranger.github.io
 
-Personal site for [Hankyeol Kyung](https://github.com/keenranger), an AI/agent
-engineer working on practical systems for memory, runtime, deployment, and
-human-AI collaboration.
+Personal site for [Hankyeol Kyung](https://github.com/keenranger), an AI engineer in Seoul.
 
-The site is a deliberately thin public layer over a private, markdown-first
-knowledge system. It publishes selected projects, writing, and working beliefs
-without mirroring private context or internal work details.
-
-## What is here
-
-- **Home** — current focus and the main project threads
-- **Projects** — SleepHub, Knowledge OS, agent infrastructure, and public tools
-- **Writing** — notes from the workbench
-- **Direction** — beliefs about durable agents, explicit memory, and runtime
-- **About / Links** — background and public contact surfaces
+The homepage is a printable profile with experience, education, selected projects,
+publications, patents and writing. The site also hosts HealthDrop product, support
+and privacy pages. Only curated public material belongs in this repository.
 
 Built with [Astro](https://astro.build/) and deployed with GitHub Pages.
 
@@ -27,16 +17,14 @@ pnpm build      # static output in dist/
 pnpm preview    # preview built site
 ```
 
-## Structure
+## Updating the profile
 
-```
-src/
-  layouts/Base.astro    # shared layout + nav
-  pages/                # routes: /, /about, /projects, /writing, /direction, /links
-  styles/global.css     # minimal global styles
-public/
-  favicon.svg
-```
+- `src/pages/index.astro` sets the biography, work and education history, projects and section links.
+- `src/data/profile.ts` lists public accounts and selected publications.
+- `src/styles/profile.css` includes the printable layout. Use **Print profile** to save a PDF.
+- `public/profile/` contains the GitHub avatar, organization marks from their official websites,
+  HealthDrop and Dots Lens icons, and social icons from [Simple Icons](https://simpleicons.org/).
+- The [GitHub profile README](https://github.com/keenranger/keenranger) is maintained separately.
 
 ## Deploy
 
