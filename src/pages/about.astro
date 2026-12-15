@@ -2,56 +2,40 @@
 import Base from '../layouts/Base.astro';
 ---
 
-<Base title="About">
-  <section class="hero">
-    <div class="eyebrow">About</div>
-    <h1>Notes on how I work</h1>
-    <p class="hero-lede">
-      I'm Hankyeol Kyung, an AI/agent engineer building practical systems for
-      memory, runtime, and human-AI collaboration, from product surfaces to the infrastructure underneath them.
-    </p>
-  </section>
+<Base title="About" description="How Hankyeol Kyung works on sleep technology and AI agents in Seoul.">
+  <h1>About me</h1>
+  <p class="subtitle">
+    I’m Hankyeol Kyung (<span lang="ko">경한결</span>), an AI engineer in Seoul.
+    My <a href="/">profile</a> has my work history, education and publications.
+  </p>
 
-  <section class="section">
-    <span class="section-label">Where I work</span>
-    <p>
-      I'm on the product team at <a href="https://asleep.ai" target="_blank" rel="noopener">Asleep</a>,
-      where I work on SleepHub, an ambient AI product for autonomous sleep coaching and tracking.
-      My work tends to sit where applied AI meets product infrastructure, deployment reality,
-      and the systems that make AI useful outside of staged demos.
-    </p>
-  </section>
+  <h2>From sensors to software</h2>
+  <p>
+    One of my first projects involved getting a bicycle to <a href="/projects/#4anyone">shift gears</a>.
+    It had to know the difference between pedaling slowly and coasting. Later, at TJLABS,
+    I worked on telling where a phone was inside a building from the radio signals it could hear.
+    Today I work on <a href="/projects/#sleephub">SleepHub</a> at Asleep.
+  </p>
+  <p>
+    I keep coming back to the same design question. When a sensor gives you an imperfect
+    picture of what a person is doing, how much should the software do on their behalf?
+  </p>
 
-  <section class="section">
-    <span class="section-label">How I think about work</span>
-    <p>
-      I care about runtime correctness, context continuity, and making AI collaboration
-      surfaces that feel real rather than demo-shaped. Most of my work sits at the intersection
-      of applied AI, product infrastructure, and validation, the kind of work that has to ship,
-      stay running, and survive real usage.
-    </p>
-    <p>
-      I prefer explicit over implicit, inspectable over opaque, and boring technology I can debug
-      over novelty I can't. Markdown files beat opaque stores. Plain scripts beat frameworks.
-      When something feels magical, I usually want to see the seams.
-    </p>
-  </section>
+  <h2>Working with agents</h2>
+  <p>
+    I want an agent to be able to pause a job, explain what it has done and let me take over.
+    For long projects I keep a <a href="/projects/#knowledge-os">Markdown notebook</a> under version control.
+    I can read the same notes the agent sees and trace a decision back to the day it changed.
+  </p>
+  <p>
+    I write about <a href="/writing/">agent design and software products</a> and keep
+    <a href="/direction/">a longer note on where I’m headed</a>.
+  </p>
 
-  <section class="section">
-    <span class="section-label">What I'm building outside the day job</span>
-    <p>
-      I write about agents, memory, runtime behavior, and the architecture of human-AI collaboration on
-      <a href="/writing">Writing</a>. I also maintain a personal Knowledge OS that this site is generated from,
-      a markdown-first system for turning private context into reusable task context and selected public artifacts.
-    </p>
-  </section>
-
-  <section class="section">
-    <span class="section-label">Get in touch</span>
-    <p>
-      The easiest public surfaces are <a href="https://github.com/keenranger">GitHub</a> and
-      <a href="https://x.com/hankyeolkyung">X</a>. If you're working on agent runtimes, memory systems,
-      ambient AI, or anything in that neighborhood, I'd enjoy hearing from you.
-    </p>
-  </section>
+  <h2>Get in touch</h2>
+  <p>
+    If you work on sleep technology, sensing or personal agents, I’d enjoy hearing from you.
+    You can find me on <a href="https://www.linkedin.com/in/keenranger" rel="me">LinkedIn</a>
+    and <a href="https://x.com/hankyeolkyung" rel="me">X</a>.
+  </p>
 </Base>
