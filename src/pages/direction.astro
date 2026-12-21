@@ -1,88 +1,75 @@
 ---
 import Base from "../layouts/Base.astro";
-
-const lastUpdated = new Date("2026-04-23").toLocaleDateString("en-US", {
-  year: "numeric",
-  month: "long",
-  day: "numeric",
-});
 ---
 
-<Base title="Direction">
+<Base title="Direction" description="Why I work on faster builds, release checks that survive real failures, and agent memory I can inspect.">
   <section class="hero">
-    <div class="eyebrow">Direction &middot; updated {lastUpdated}</div>
+    <div class="eyebrow">Direction &middot; updated <time datetime="2026-12-21">December 21, 2026</time></div>
     <h1>What I'm building toward</h1>
     <p class="hero-lede muted">
-      A living page about where my attention is and what I think the work is
-      really about. Rewritten when the answer meaningfully changes, not on a
-      schedule.
+      When a coding agent proposes a change, how quickly can I tell
+      whether it’s safe to ship?
     </p>
   </section>
 
   <section class="section">
-    <span class="section-label">The thesis</span>
+    <h2 class="section-label">From a patch to a verified release</h2>
     <p>
-      We are a few years into a shift where software is no longer a tool you
-      pick up and put down &mdash; it's an agent you work alongside. Most of
-      the current product surface area still treats AI as a chat window
-      bolted onto an app. I think the real answer looks different: ambient,
-      memory-rich systems that accumulate context with you over time and
-      operate on your behalf in ways you can inspect and trust.
+      When changes arrive faster than a team can verify them, CI/CD becomes
+      the bottleneck. On one embedded build, I could reuse dependency
+      artifacts we had already validated. That shortened the build and left
+      the final link and image checks intact.
     </p>
     <p>
-      The unsolved problems aren't about model capability. They are about
-      <em>runtime</em> &mdash; what the system does when the model is wrong,
-      when context is incomplete, when sessions span weeks, when two agents
-      need to agree on state. That's the layer I want to build at.
+      Other checks are worth the wait. If Android kills both the app and its
+      tracking service, can the app recover the same session? My
+      <a href="https://github.com/asleep-ai/asleep-sdk-react-native/pull/88">SDK release PR</a>
+      documents a test on a physical device. Android restarted the service,
+      the reopened app restored the same session, and uploads continued.
+    </p>
+    <p>
+      That distinction guides my platform work. I want to spend less time
+      repeating a build and more time testing the failure a user would notice.
     </p>
   </section>
 
   <section class="section">
-    <span class="section-label">Now &middot; current focus</span>
+    <h2 class="section-label">What I’m working on</h2>
     <ul class="now-list">
       <li>
-        <strong>SleepHub.</strong> Shipping the next generation of the
-        bedside AI experience at Asleep. Core loop: understand what happened
-        during the night, then turn that into useful daytime action.
+        <strong><a href="/projects/#sleephub">SleepHub</a>.</strong> At Asleep,
+        I work on device integration, morning reports and voice agents.
+        I’m interested in the step between a sleep prediction and a change
+        in the room, such as dimming a light.
       </li>
       <li>
-        <strong>Knowledge OS.</strong> A markdown-first personal memory
-        substrate. Files as the source of truth, agents as readers and
-        writers, git as the history. This site is one translated output.
+        <strong><a href="/projects/#knowledge-os">Knowledge OS</a>.</strong>
+        I keep decisions in Markdown under version control. When an agent
+        picks up a project weeks later, we can both trace a decision back
+        to its source and correct it.
       </li>
       <li>
-        <strong>Agent infrastructure.</strong> Session continuity, multi-agent
-        coordination, runtime contracts, and guardrails encoded into the
-        environment rather than left as prompt folklore.
+        <strong>Agent infrastructure.</strong> I want to be able to pause a
+        task, inspect what changed and decide who can resume it. I wrote
+        about those choices in <a href="/writing/agents-need-control-planes/">my essay on agent control planes</a>.
       </li>
       <li>
-        <strong>Validation surfaces.</strong> Exploring how AI systems move
-        from internal prototypes to practical deployment, testbeds, and real users.
-      </li>
-      <li>
-        <strong>Patient&ndash;family record sharing.</strong> An early
-        exploration of a lightweight digital health layer that helps a patient
-        and a patient-designated family member or care companion stay on the
-        same page after a hospital visit &mdash; shared schedules, instructions,
-        preparation items. Scoped to patient-led record sharing and
-        communication outside the hospital, not medical judgment. Shaping the
-        problem with real patient and family input first.
-      </li>
-      <li>
-        <strong>Writing.</strong> Publishing what I learn in
-        <a href="/writing">Writing</a>. Short, concrete, from the workbench.
+        <strong>Patient&ndash;family record sharing.</strong> An
+        <a href="/projects/#patient-family-sharing">early design</a> for
+        patients to share appointments and instructions with someone they
+        choose after a hospital visit. The focus is communication and preparation.
       </li>
     </ul>
   </section>
 
   <section class="section">
-    <span class="section-label">Operating principles</span>
+    <h2 class="section-label">Operating principles</h2>
     <ol class="belief-list">
       <li>
         <span class="num">01</span>
         <div>
-          <strong>Demo-shaped doesn't scale.</strong>
-          <p>A prompt that produces an impressive output once is not a system. What matters is behavior across sessions, edge cases, partial failures, and humans interrupting. That's the layer where correctness lives.</p>
+          <strong>Test the interruption.</strong>
+          <p>Stop the service halfway through a task. Check what survives, what runs twice and what the user sees when they return.</p>
         </div>
       </li>
       <li>
@@ -95,29 +82,29 @@ const lastUpdated = new Date("2026-04-23").toLocaleDateString("en-US", {
       <li>
         <span class="num">03</span>
         <div>
-          <strong>Runtime is the product.</strong>
-          <p>Most AI product value is realized in the seams: tool errors, retries, state handoffs, partial context. The "product" is how the system behaves in those moments, not in the happy path.</p>
+          <strong>Make handoffs visible.</strong>
+          <p>When a tool fails, I want to know what it finished, what it retried and what still needs a decision.</p>
         </div>
       </li>
       <li>
         <span class="num">04</span>
         <div>
-          <strong>Ambient over intrusive.</strong>
-          <p>The best software disappears. AI should earn its presence by being useful quietly, not by asking for attention. SleepHub is a test of this.</p>
+          <strong>Respect the room.</strong>
+          <p>A bedside device has to be useful without demanding attention from someone trying to sleep.</p>
         </div>
       </li>
       <li>
         <span class="num">05</span>
         <div>
-          <strong>Deployment matters more than posture.</strong>
-          <p>The question is not whether a system sounds impressive, but whether it can survive contact with real operators, real users, and real constraints.</p>
+          <strong>Say what the check proves.</strong>
+          <p>A device test can show recovery on that device. To know how often it works in the field, I’d need production evidence.</p>
         </div>
       </li>
       <li>
         <span class="num">06</span>
         <div>
           <strong>Build in the open when possible.</strong>
-          <p>Public writing and public artifacts produce better thinking and better systems. Private drafts rot; public ones get corrected.</p>
+          <p>A public pull request lets another engineer inspect the change, challenge a claim and propose a better test.</p>
         </div>
       </li>
       <li>
@@ -131,24 +118,11 @@ const lastUpdated = new Date("2026-04-23").toLocaleDateString("en-US", {
   </section>
 
   <section class="section">
-    <span class="section-label">What I'm not doing</span>
+    <h2 class="section-label">What I’d like to compare</h2>
     <p>
-      Equally useful to name what's out of scope. I'm not building another
-      agent framework. I'm not chasing benchmarks. I'm not trying to wrap
-      models for generic productivity. The attention goes into the specific
-      surfaces above, and the general lessons get written up in
-      <a href="/writing">Writing</a>.
-    </p>
-  </section>
-
-  <section class="section">
-    <span class="section-label">Where this goes next</span>
-    <p>
-      This page is the anchor I rewrite when the answer changes. If you're
-      reading it and the dates look stale, the
-      <a href="/writing">Writing</a> page is probably the more current
-      signal. If any of the above resonates &mdash; or you think I'm wrong
-      about something &mdash; reach out via
+      Which release check has caught a failure you would have missed, and which
+      build step have you safely stopped repeating? I share what I learn in my
+      <a href="/writing/">writing</a>. You can reach me on
       <a href="https://x.com/hankyeolkyung" target="_blank" rel="noopener">X</a>
       or
       <a href="https://github.com/keenranger" target="_blank" rel="noopener">GitHub</a>.

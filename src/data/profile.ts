@@ -1,6 +1,8 @@
+export const linkedInUrl = 'https://www.linkedin.com/in/hankyeol-kyung-851282135/';
+
 export const profiles = [
   { name: 'GitHub', label: '@keenranger', url: 'https://github.com/keenranger' },
-  { name: 'LinkedIn', label: 'Hankyeol Kyung', url: 'https://www.linkedin.com/in/keenranger' },
+  { name: 'LinkedIn', label: 'Hankyeol Kyung', url: linkedInUrl },
   { name: 'ORCID', label: '0000-0002-3216-4099', url: 'https://orcid.org/0000-0002-3216-4099' },
   { name: 'X', label: '@hankyeolkyung', url: 'https://x.com/hankyeolkyung' },
 ];

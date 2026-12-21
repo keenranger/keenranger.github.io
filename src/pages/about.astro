@@ -1,11 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
+import { linkedInUrl } from '../data/profile';
 ---
 
-<Base title="About" description="How Hankyeol Kyung works on sleep technology and AI agents in Seoul.">
+<Base title="About" description="How Hankyeol Kyung went from indoor positioning to building and verifying software for sleep devices at Asleep.">
   <h1>About me</h1>
   <p class="subtitle">
-    I’m Hankyeol Kyung (<span lang="ko">경한결</span>), an AI engineer in Seoul.
+    I’m Hankyeol Kyung (<span lang="ko">경한결</span>). I work on platform engineering and MLOps at Asleep in Seoul.
     My <a href="/">profile</a> has my work history, education and publications.
   </p>
 
@@ -14,7 +15,7 @@ import Base from '../layouts/Base.astro';
     One of my first projects involved getting a bicycle to <a href="/projects/#4anyone">shift gears</a>.
     It had to know the difference between pedaling slowly and coasting. Later, at TJLABS,
     I worked on telling where a phone was inside a building from the radio signals it could hear.
-    Today I work on <a href="/projects/#sleephub">SleepHub</a> at Asleep.
+    Today I work on <a href="/projects/#sleephub">SleepHub</a>, a bedside device that tracks sleep from breathing sounds.
   </p>
   <p>
     I keep coming back to the same design question. When a sensor gives you an imperfect
@@ -22,6 +23,11 @@ import Base from '../layouts/Base.astro';
   </p>
 
   <h2>Working with agents</h2>
+  <p>
+    A coding agent can finish a patch while I’m still waiting for a build. I look for work
+    the build can safely reuse. On one embedded project, reusing validated dependencies
+    cut build time while leaving the final link and image checks in place.
+  </p>
   <p>
     I want an agent to be able to pause a job, explain what it has done and let me take over.
     For long projects I keep a <a href="/projects/#knowledge-os">Markdown notebook</a> under version control.
@@ -34,8 +40,8 @@ import Base from '../layouts/Base.astro';
 
   <h2>Get in touch</h2>
   <p>
-    If you work on sleep technology, sensing or personal agents, I’d enjoy hearing from you.
-    You can find me on <a href="https://www.linkedin.com/in/keenranger" rel="me">LinkedIn</a>
+    If you work on release engineering, sleep technology or personal agents, I’d enjoy hearing from you.
+    You can find me on <a href={linkedInUrl} rel="me">LinkedIn</a>
     and <a href="https://x.com/hankyeolkyung" rel="me">X</a>.
   </p>
 </Base>
