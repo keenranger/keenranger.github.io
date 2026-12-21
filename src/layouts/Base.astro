@@ -9,12 +9,13 @@ interface Props {
 
 const {
   title,
-  description = 'Hankyeol Kyung (경한결), AI engineer in Seoul. Sleep technology at Asleep, AI agents, and research in indoor positioning.',
+  description = 'Hankyeol Kyung (경한결) works on platform engineering and MLOps at Asleep in Seoul, from faster builds to release checks on physical devices.',
   wide = false,
 } = Astro.props;
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 const canonicalUrl = new URL(currentPath, Astro.site);
 const socialImageUrl = new URL('/og-image.svg', Astro.site);
+const socialImageAlt = 'Hankyeol Kyung, platform engineering and MLOps in Seoul. Faster builds with release checks intact.';
 const ogTitle = title === 'Hankyeol Kyung' ? title : `${title} | Hankyeol Kyung`;
 
 const nav = [
@@ -42,11 +43,12 @@ function isActive(href: string) {
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content="Hankyeol Kyung" />
     <meta property="og:image" content={socialImageUrl} />
-    <meta property="og:image:alt" content="Hankyeol Kyung, AI engineer working on sleep technology and AI agents." />
+    <meta property="og:image:alt" content={socialImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={ogTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImageUrl} />
+    <meta name="twitter:image:alt" content={socialImageAlt} />
     <meta name="twitter:creator" content="@hankyeolkyung" />
     <meta name="theme-color" content="#ffffff" />
     <title>{ogTitle}</title>

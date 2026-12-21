@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProfileEntry from '../components/ProfileEntry.astro';
-import { profiles, publications } from '../data/profile';
+import { linkedInUrl, profiles, publications } from '../data/profile';
 import '../styles/profile.css';
 
 const sections = ['Biography', 'Experience', 'Education', 'Projects', 'Publications', 'Patents', 'Writing'];
@@ -41,7 +41,9 @@ const sections = ['Biography', 'Experience', 'Education', 'Projects', 'Publicati
       <nav id="sections" aria-label="Profile sections">
         {sections.map(label => <a href={`#${label.toLowerCase()}`}>{label}</a>)}
       </nav>
-      <div class="print-contact">keenranger.github.io · github.com/keenranger · linkedin.com/in/keenranger</div>
+      <div class="print-contact">
+        keenranger.github.io · github.com/keenranger · <a href={linkedInUrl}>{linkedInUrl.replace('https://www.', '')}</a>
+      </div>
     </div>
 
     <div class="content">
@@ -67,19 +69,19 @@ const sections = ['Biography', 'Experience', 'Education', 'Projects', 'Publicati
 
       <section id="experience">
         <h2>Experience</h2>
-        <ProfileEntry name="Asleep" image="asleep.png" url="https://www.asleep.ai/en/home" period="Nov 2023 – Present" detail="Sleep AI and product engineering">
+        <ProfileEntry name="Asleep" image="asleep.png" url="https://www.asleep.ai/en/home" period="Nov 2023 – Present" detail="MLOps Engineer">
+          <p>
+            I shortened an embedded CI build by reusing validated dependency artifacts while keeping the final link and image checks.
+            My <a href="https://github.com/asleep-ai/asleep-sdk-react-native/pull/88">SDK release PR</a> documents how a physical Android device recovered the same session and continued uploads after process termination.
+          </p>
           <p>
             I started in MLOps, packaging sleep models and deploying them for inference.
             I now work on device integration and morning reports for SleepHub, as well as voice agents.
           </p>
-          <p>
-            I shortened an embedded CI build by reusing validated dependency artifacts while keeping the final link and image checks.
-            My <a href="https://github.com/asleep-ai/asleep-sdk-react-native/pull/88">public SDK release PR</a> documented Android session recovery and continued uploads after process termination on a physical device.
-          </p>
         </ProfileEntry>
         <ProfileEntry name="TJLABS" image="tjlabs.png" url="https://www.tjlabscorp.com/" period="Mar 2020 – Oct 2023" detail="Indoor positioning and backend engineering">
           <p>
-            As an early team member, I built Bluetooth positioning services and moved location
+            As an early team member, I built Bluetooth positioning services and helped move location
             calculations from phones to the cloud. I also worked with KIST on contact tracing.
           </p>
         </ProfileEntry>
