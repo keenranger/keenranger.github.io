@@ -73,8 +73,8 @@ const sections = ['Biography', 'Experience', 'Education', 'Projects', 'Publicati
         <h2>Experience</h2>
         <ProfileEntry name="Asleep" image="asleep.png" url="https://www.asleep.ai/en/home" period="Nov 2023 – Present" detail="MLOps Engineer">
           <p>
-            <strong>Transcripts that admit what they missed.</strong> I had 102
-            <a href="https://github.com/asleep-ai/listener-ai/pull/198">Listener.AI transcripts</a> audited and 90 had structural defects.
+            <strong>Transcripts that admit what they missed.</strong> An audit I ran on 102
+            <a href="https://github.com/asleep-ai/listener-ai/pull/198">Listener.AI meeting transcripts</a> found structural defects in 90.
             The app now says when part of a recording produced no text instead of hiding it.
           </p>
           <p>
@@ -84,16 +84,14 @@ const sections = ['Biography', 'Experience', 'Education', 'Projects', 'Publicati
             Estimated cost at list prices rose from $0.039 to $0.052 per meeting.
           </p>
           <p>
-            <strong>A recording that survives the night.</strong> The React Native SDK used to stop tracking on errors it could recover from.
-            I <a href="https://github.com/asleep-ai/asleep-sdk-react-native/pull/31">fixed that</a>. A later
-            <a href="https://github.com/asleep-ai/asleep-sdk-react-native/pull/88">release</a> documents how a physical Android device
-            recovered the same session after process termination.
+            <strong>A recording that survives the night.</strong> Our React Native SDK used to stop tracking on recoverable errors.
+            I <a href="https://github.com/asleep-ai/asleep-sdk-react-native/pull/31">fixed that path</a>.
           </p>
         </ProfileEntry>
         <ProfileEntry name="TJLABS" image="tjlabs.png" url="https://www.tjlabscorp.com/" period="Mar 2020 – Oct 2023" detail="Indoor positioning and backend engineering">
           <p>
             As an early team member, I built Bluetooth positioning services and helped move location
-            calculations from phones to the cloud. I also worked with KIST on contact tracing.
+            calculations from phones to the cloud.
           </p>
         </ProfileEntry>
       </section>
@@ -124,7 +122,7 @@ const sections = ['Biography', 'Experience', 'Education', 'Projects', 'Publicati
           </p>
         </ProfileEntry>
         <p class="aside">
-          I also fix tools I use. OpenClaw <a href="https://github.com/openclaw/openclaw/pull/180469">landed a fix for slow memory migrations</a>
+          I also fix tools I use. OpenClaw, an open-source AI agent, <a href="https://github.com/openclaw/openclaw/pull/180469">landed a fix for slow memory migrations</a>
           with me as co-author, and ChatGPT-CodeReview <a href="https://github.com/anc95/ChatGPT-CodeReview/pull/148">merged my change</a>
           to collect file comments into one review.
         </p>
