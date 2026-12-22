@@ -17,8 +17,8 @@ import Base from "../layouts/Base.astro";
     <p>
       When changes arrive faster than a team can verify them, CI/CD becomes
       the bottleneck. On one embedded build, I could reuse dependency
-      artifacts we had already validated. That shortened the build and left
-      the final link and image checks intact.
+      artifacts we had already validated. Runs with matching inputs skip that
+      work, and every run still does the final link and image checks.
     </p>
     <p>
       Other checks are worth the wait. If Android kills both the app and its

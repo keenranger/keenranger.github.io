@@ -35,8 +35,8 @@ import { linkedInUrl } from '../data/profile';
   <h2>Working with agents</h2>
   <p>
     A coding agent can finish a patch while I’m still waiting for a build. I look for work
-    the build can safely reuse. On one embedded project, reusing validated dependencies
-    cut build time while leaving the final link and image checks in place.
+    the build can safely reuse. On one embedded project, the build reuses validated dependencies
+    when its inputs match and still runs the final link and image checks every time.
   </p>
   <p>
     I want an agent to be able to pause a job, explain what it has done and let me take over.
