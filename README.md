@@ -1,7 +1,7 @@
 # keenranger.github.io
 
-Personal site for [Hankyeol Kyung](https://github.com/keenranger), an AI engineer working on
-platform engineering and MLOps at Asleep in Seoul.
+Personal site for [Hankyeol Kyung](https://github.com/keenranger), an MLOps engineer working on
+platform engineering and AI systems at Asleep in Seoul.
 
 The homepage is a printable profile with experience, education, selected projects,
 publications, patents and writing. The site also hosts HealthDrop product, support
