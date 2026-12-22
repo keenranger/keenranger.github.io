@@ -14,7 +14,7 @@ const sections = ['Biography', 'Experience', 'Education', 'Projects', 'Publicati
       <div>
         <h1>Hankyeol Kyung</h1>
         <div class="korean" lang="ko">경한결</div>
-        <div class="role">AI Engineer · Platform &amp; MLOps</div>
+        <div class="role">MLOps Engineer · AI&nbsp;Systems&nbsp;&amp;&nbsp;Platform</div>
         <div class="location">Seoul, South Korea</div>
       </div>
       <div class="social">
@@ -50,14 +50,16 @@ const sections = ['Biography', 'Experience', 'Education', 'Projects', 'Publicati
       <section id="biography">
         <h2>Biography</h2>
         <p>
-          I work on platform engineering and MLOps at <a href="https://www.asleep.ai/en/home">Asleep</a>. I’ve packaged sleep models for production inference and weighed the cost of more accurate meeting summaries when choosing a default model.
+          I decide what to build by who is stuck, then choose the technology. At <a href="https://www.asleep.ai/en/home">Asleep</a>
+          I put sleep models into production, run the services behind them and find out why something failed at night.
         </p>
         <p>
-          On <a href="https://www.asleep.ai/product/sleephub">SleepHub</a>, a bedside device that tracks sleep from breathing sounds, I work on device integration, morning reports and voice agents.
+          I like connecting things that were never designed to work together. On <a href="https://www.asleep.ai/product/sleephub">SleepHub</a>,
+          a bedside device that tracks sleep from breathing sounds, I work on device integration, morning reports and voice agents.
         </p>
         <p>
           In graduate school, I studied whether two phones could tell if they were near each
-          other by comparing the Bluetooth signals around them. At Asleep, I’ve studied
+          other by comparing the Bluetooth signals around them. At Asleep, I co-authored a study of
           <a href="https://doi.org/10.1016/j.sleep.2025.106533">how well we can estimate sleep stages from sound</a>
           when two people share a room.
         </p>
@@ -71,17 +73,25 @@ const sections = ['Biography', 'Experience', 'Education', 'Projects', 'Publicati
         <h2>Experience</h2>
         <ProfileEntry name="Asleep" image="asleep.png" url="https://www.asleep.ai/en/home" period="Nov 2023 – Present" detail="MLOps Engineer">
           <p>
-            I changed <a href="https://github.com/asleep-ai/listener-ai/pull/261">Listener.AI’s default summarizer</a> while preserving saved preferences. In a blind comparison across 11 Korean meetings, LLM judges flagged 22 factual errors with the new model, down from 41. Estimated cost at list prices rose from $0.039 to $0.052 per meeting.
+            <strong>Transcripts that admit what they missed.</strong> An audit I ran on 102
+            <a href="https://github.com/asleep-ai/listener-ai/pull/198">Listener.AI meeting transcripts</a> found structural defects in 90.
+            The app now says when part of a recording produced no text instead of hiding it.
           </p>
           <p>
-            I shortened an embedded CI build by reusing validated dependencies while keeping the final link and image checks.
-            My <a href="https://github.com/asleep-ai/asleep-sdk-react-native/pull/88">SDK release PR</a> documents how a physical Android device recovered the same session and continued uploads after process termination.
+            <strong>A better summary, at a known price.</strong> I changed
+            <a href="https://github.com/asleep-ai/listener-ai/pull/261">the default summarizer</a> and kept people’s saved choices.
+            In a blind comparison across 11 Korean meetings, LLM judges flagged 22 factual errors, down from 41.
+            Estimated cost at list prices rose from $0.039 to $0.052 per meeting.
+          </p>
+          <p>
+            <strong>A recording that survives the night.</strong> Our React Native SDK used to stop tracking on recoverable errors.
+            I <a href="https://github.com/asleep-ai/asleep-sdk-react-native/pull/31">fixed that path</a>.
           </p>
         </ProfileEntry>
         <ProfileEntry name="TJLABS" image="tjlabs.png" url="https://www.tjlabscorp.com/" period="Mar 2020 – Oct 2023" detail="Indoor positioning and backend engineering">
           <p>
             As an early team member, I built Bluetooth positioning services and helped move location
-            calculations from phones to the cloud. I also worked with KIST on contact tracing.
+            calculations from phones to the cloud.
           </p>
         </ProfileEntry>
       </section>
@@ -102,11 +112,20 @@ const sections = ['Biography', 'Experience', 'Education', 'Projects', 'Publicati
           <p>
             Export Apple Health data as JSON. The <a href="https://github.com/keenranger/healthdrop-skills">OpenClaw skill</a>
             can answer questions like “How much did I sleep on the nights after a run?”
+            <a href="https://apps.apple.com/us/app/healthdrop/id6772186624">View on the App Store</a>.
           </p>
         </ProfileEntry>
         <ProfileEntry name="Dots Lens for G2" image="dots.png" url="https://github.com/keenranger/dot-cloud-g2" period="Preview">
-          <p>An experiment in asking a ChatGPT Dot a question and reading its reply on Even G2 glasses.</p>
+          <p>
+            I connected ChatGPT Dot to Even G2 glasses. The <a href="https://github.com/keenranger/dot-cloud-g2/pull/17">setup guide</a>
+            starts with a typed question, so you can check that a reply reaches the glasses before setting up voice.
+          </p>
         </ProfileEntry>
+        <p class="aside">
+          I also fix tools I use. OpenClaw, an open-source AI agent, <a href="https://github.com/openclaw/openclaw/pull/180469">landed a fix for slow memory migrations</a>
+          with me as co-author, and ChatGPT-CodeReview <a href="https://github.com/anc95/ChatGPT-CodeReview/pull/148">merged my change</a>
+          to collect file comments into one review.
+        </p>
         <p class="aside">
           One of my earliest projects was <a href="https://github.com/keenranger/capstone_4anyone">4anyone</a>,
           a bicycle that shifts gears based on how fast you pedal.
