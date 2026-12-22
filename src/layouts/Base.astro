@@ -14,7 +14,7 @@ const {
 } = Astro.props;
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 const canonicalUrl = new URL(currentPath, Astro.site);
-const socialImageUrl = new URL('/og-image.svg', Astro.site);
+const socialImageUrl = new URL('/og-image.png', Astro.site);
 const socialImageAlt = 'Hankyeol Kyung, platform engineering and MLOps in Seoul. From audio to meeting summaries and sleep reports.';
 const ogTitle = title === 'Hankyeol Kyung' ? title : `${title} | Hankyeol Kyung`;
 
