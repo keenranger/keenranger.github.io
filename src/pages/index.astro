@@ -87,6 +87,11 @@ const sections = ['Biography', 'Experience', 'Education', 'Projects', 'Publicati
             <strong>A recording that survives the night.</strong> Our React Native SDK used to stop tracking on recoverable errors.
             I <a href="https://github.com/asleep-ai/asleep-sdk-react-native/pull/31">fixed that path</a>.
           </p>
+          <p>
+            <strong>Release notes that draft themselves.</strong> I built a
+            <a href="https://github.com/asleep-ai/actions/tree/main/release-notes">public GitHub Action</a> that writes the first draft
+            and added it to more than ten company repositories. Each run reports its estimated cost.
+          </p>
         </ProfileEntry>
         <ProfileEntry name="TJLABS" image="tjlabs.png" url="https://www.tjlabscorp.com/" period="Mar 2020 – Oct 2023" detail="Indoor positioning and backend engineering">
           <p>
@@ -122,8 +127,9 @@ const sections = ['Biography', 'Experience', 'Education', 'Projects', 'Publicati
           </p>
         </ProfileEntry>
         <p class="aside">
-          I also fix tools I use. OpenClaw, an open-source AI agent, <a href="https://github.com/openclaw/openclaw/pull/180469">landed a fix for slow memory migrations</a>
-          with me as co-author, and ChatGPT-CodeReview <a href="https://github.com/anc95/ChatGPT-CodeReview/pull/148">merged my change</a>
+          I also fix tools I use. An update to OpenClaw, an open-source AI agent, left a service down for over 70 minutes.
+          I traced it to one line, and maintainers <a href="https://github.com/openclaw/openclaw/pull/180469">merged a reworked fix</a>
+          with me as co-author. ChatGPT-CodeReview <a href="https://github.com/anc95/ChatGPT-CodeReview/pull/148">merged my change</a>
           to collect file comments into one review.
         </p>
         <p class="aside">
