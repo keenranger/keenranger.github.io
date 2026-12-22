@@ -24,6 +24,8 @@ pnpm preview    # preview built site
 - `src/data/profile.ts` lists public accounts and selected publications. The LinkedIn URL also feeds the About page and print contact line.
 - `src/pages/about.astro` and `src/pages/direction.astro` give the background and current focus.
 - Keep the social preview in `public/og-image.svg` and its alternative text in `src/layouts/Base.astro` in sync.
+  Link previews use `public/og-image.png`, because X and LinkedIn skip SVG. After editing the SVG, regenerate it:
+  `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --disable-gpu --hide-scrollbars --window-size=1200,630 --screenshot=public/og-image.png "file://$PWD/public/og-image.svg"`
 - `src/styles/profile.css` includes the printable layout. Use **Print profile** to save a PDF.
 - `public/profile/` contains the GitHub avatar, organization marks from their official websites,
   HealthDrop and Dots Lens icons, and social icons from [Simple Icons](https://simpleicons.org/).
