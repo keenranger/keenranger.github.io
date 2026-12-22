@@ -37,7 +37,8 @@ import Base from '../layouts/Base.astro';
     <h2>Dots Lens for G2</h2>
     <p>
       A preview of a small interface for ChatGPT Dot. An MCP server connects the agent to
-      Even G2 glasses. You can start with text and optionally ask a question by voice.
+      Even G2 glasses. A message has reached real glasses. Asking a question and reading
+      the reply there is still being tested.
     </p>
     <a href="https://github.com/keenranger/dot-cloud-g2">Source and setup guide</a>
   </section>
@@ -55,11 +56,14 @@ import Base from '../layouts/Base.astro';
   <section class="project-card" id="agent-infra">
     <h2>Agent infrastructure</h2>
     <p>
-      I work on how agents share tasks, request approval, and resume after interruptions.
-      One small example is a skill that helps an agent find events on Luma and rank them
-      against a person’s interests.
+      I like agents that do a bounded job and show their work. I built two public GitHub
+      workflows for my team. One drafts release notes and reports what each run cost.
+      The other reviews pull requests in a read-only sandbox. It can leave comments,
+      but it can’t approve or merge.
     </p>
     <div class="project-links">
+      <a href="https://github.com/asleep-ai/actions/tree/main/release-notes">Release notes action</a>
+      <a href="https://github.com/asleep-ai/actions/tree/main/codex-review">Review workflow</a>
       <a href="https://github.com/keenranger/skills">Agent skills</a>
       <a href="/writing/agents-need-control-planes/">Notes on agent control planes</a>
     </div>
