@@ -73,7 +73,7 @@ const sections = ['Biography', 'Experience', 'Education', 'Projects', 'Publicati
         <h2>Experience</h2>
         <ProfileEntry name="Asleep" image="asleep.png" url="https://www.asleep.ai/en/home" period="Nov 2023 – Present" detail="MLOps Engineer">
           <p>
-            <strong>Transcripts that admit what they missed.</strong> An audit I ran on 102
+            <strong>Transcripts that show what they missed.</strong> An audit I ran on 102
             <a href="https://github.com/asleep-ai/listener-ai/pull/198">Listener.AI meeting transcripts</a> found structural defects in 90.
             The app now says when part of a recording produced no text instead of hiding it.
           </p>
@@ -84,8 +84,10 @@ const sections = ['Biography', 'Experience', 'Education', 'Projects', 'Publicati
             Estimated cost at list prices rose from $0.039 to $0.052 per meeting.
           </p>
           <p>
-            <strong>A recording that survives the night.</strong> Our React Native SDK used to stop tracking on recoverable errors.
-            I <a href="https://github.com/asleep-ai/asleep-sdk-react-native/pull/31">fixed that path</a>.
+            <strong>A recording that admits it has stopped.</strong> On iPhone, an alarm could end a night’s recording while the app
+            still said it was tracking. I <a href="https://github.com/asleep-ai/asleep-sdk-react-native/issues/72">reproduced it</a>
+            four times out of four on one iPhone. Our React Native SDK <a href="https://github.com/asleep-ai/asleep-sdk-react-native/pull/73">now lets an app resume</a>
+            when it is reopened. Sound in between is still lost.
           </p>
           <p>
             <strong>Release notes that draft themselves.</strong> I built a
