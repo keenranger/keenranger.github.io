@@ -30,7 +30,7 @@ pnpm preview    # preview built site
   `uv run --no-project --with pyoxipng python -c "import oxipng; oxipng.optimize('public/og-image.png', level=6)"`
 - `src/styles/profile.css` includes the printable layout. Use **Print profile** to save a PDF.
 - `public/profile/` contains the GitHub avatar, organization marks from their official websites,
-  HealthDrop and Dots Lens icons, and social icons from [Simple Icons](https://simpleicons.org/).
+  HealthDrop, Gather and Dots Lens icons, and social icons from [Simple Icons](https://simpleicons.org/).
 - The [GitHub profile README](https://github.com/keenranger/keenranger) is maintained separately.
 
 ## Deploy
