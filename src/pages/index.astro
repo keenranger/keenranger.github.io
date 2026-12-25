@@ -50,12 +50,12 @@ const sections = ['Biography', 'Experience', 'Education', 'Projects', 'Publicati
       <section id="biography">
         <h2>Biography</h2>
         <p>
-          I decide what to build by who is stuck, then choose the technology. At <a href="https://www.asleep.ai/en/home">Asleep</a>
-          I build the agent server behind our sleep app’s coach, put sleep models into production and find out why something failed at night.
+          At <a href="https://www.asleep.ai/en/home">Asleep</a> in Seoul, I build the server behind SleepRoutine’s sleep coach.
+          The app tracks sleep from breathing sounds and has <a href="https://play.google.com/store/apps/details?id=ai.asleep.android_aaron">50,000+ downloads on Google Play</a>.
         </p>
         <p>
-          I like connecting things that were never designed to work together. On <a href="https://www.asleep.ai/product/sleephub">SleepHub</a>,
-          a bedside device that tracks sleep from breathing sounds, I work on device integration, morning reports and voice agents.
+          I also work on device integration, morning reports and voice agents for
+          <a href="https://www.asleep.ai/product/sleephub">SleepHub</a>, our bedside sleep tracker.
         </p>
         <p>
           In graduate school, I studied whether two phones could tell if they were near each
@@ -73,26 +73,21 @@ const sections = ['Biography', 'Experience', 'Education', 'Projects', 'Publicati
         <h2>Experience</h2>
         <ProfileEntry name="Asleep" image="asleep.png" url="https://www.asleep.ai/en/home" period="Nov 2023 – Present" detail="MLOps Engineer">
           <p>
-            <strong>Transcripts that show what they missed.</strong> An audit I ran on 102
-            <a href="https://github.com/asleep-ai/listener-ai/pull/198">Listener.AI meeting transcripts</a> found structural defects in 90.
-            The app now says when part of a recording produced no text instead of hiding it.
+            <strong>46% fewer factual errors in a meeting-summary evaluation.</strong> In a blind comparison
+            across 11 Korean meetings, LLM judges flagged 22 errors with the new model, down from 41.
+            The difference at list prices was an estimated 1.3 cents per meeting. I <a href="https://github.com/asleep-ai/listener-ai/pull/261">changed
+            the default summarizer</a> and kept everyone’s saved choices.
           </p>
           <p>
-            <strong>A better summary, for about a cent more.</strong> I changed
-            <a href="https://github.com/asleep-ai/listener-ai/pull/261">the default summarizer</a> and kept people’s saved choices.
-            In a blind comparison across 11 Korean meetings, LLM judges flagged 22 factual errors, down from 41,
-            for an estimated 1.3 cents more per meeting at list prices.
+            <strong>Release notes arrive as a first draft across more than ten repositories.</strong>
+            Maintainers can start with a summary of the changes in a release. I built and rolled out the
+            <a href="https://github.com/asleep-ai/actions/tree/main/release-notes">GitHub Action</a> that writes it.
           </p>
           <p>
-            <strong>A night’s recording that can pick up again.</strong> On iPhone, an alarm could end the recording while the app
-            still said it was tracking. I <a href="https://github.com/asleep-ai/asleep-sdk-react-native/issues/72">reproduced it</a>
-            four times out of four on one iPhone, and our React Native SDK <a href="https://github.com/asleep-ai/asleep-sdk-react-native/pull/73">now lets an app resume</a>
-            when it is reopened.
-          </p>
-          <p>
-            <strong>Release notes that draft themselves.</strong> I built a
-            <a href="https://github.com/asleep-ai/actions/tree/main/release-notes">public GitHub Action</a> that writes the first draft
-            and added it to more than ten company repositories. Each run reports its estimated cost.
+            <strong>Sleep tracking can resume after an iPhone alarm interrupts recording.</strong>
+            I <a href="https://github.com/asleep-ai/asleep-sdk-react-native/issues/72">reproduced the interruption</a>.
+            Our React Native SDK now <a href="https://github.com/asleep-ai/asleep-sdk-react-native/pull/73">lets apps
+            resume recording when reopened</a>. Recording picks up from that point.
           </p>
         </ProfileEntry>
         <ProfileEntry name="TJLABS" image="tjlabs.png" url="https://www.tjlabscorp.com/" period="Mar 2020 – Oct 2023" detail="Indoor positioning and backend engineering">
@@ -137,8 +132,9 @@ const sections = ['Biography', 'Experience', 'Education', 'Projects', 'Publicati
           </p>
         </ProfileEntry>
         <p class="aside">
-          I also fix tools I use. An update to OpenClaw, an open-source AI agent, left a service down for over 70 minutes.
-          I traced it to one line, and maintainers <a href="https://github.com/openclaw/openclaw/pull/180469">merged a reworked fix</a>
+          An OpenClaw service came back online after a migration stalled for over 70 minutes.
+          I <a href="https://github.com/openclaw/openclaw/pull/166066">traced the stall and recovered the installation</a>,
+          and maintainers <a href="https://github.com/openclaw/openclaw/pull/180469">merged a reworked fix</a>
           with me as co-author. ChatGPT-CodeReview <a href="https://github.com/anc95/ChatGPT-CodeReview/pull/148">merged my change</a>
           to collect file comments into one review.
         </p>
