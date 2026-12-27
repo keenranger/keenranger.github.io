@@ -2,20 +2,71 @@
 import Base from '../layouts/Base.astro';
 ---
 
-<Base title="Projects" description="SleepHub at Asleep, HealthDrop, Gather, Dots Lens for G2 and other projects by Hankyeol Kyung.">
+<Base title="Projects" description="SleepRoutine, Listener.AI, sleep SDKs and SleepHub at Asleep, followed by Hankyeol Kyung’s independent projects.">
   <h1>Projects</h1>
-  <p class="subtitle">Things I’ve built for the bedside, the command line and, once, a bicycle.</p>
+  <p class="subtitle">Work on sleep products and developer tools at Asleep, followed by my independent projects.</p>
+
+  <section class="project-card" id="sleeproutine">
+    <h2>SleepRoutine</h2>
+    <p>
+      A question about your sleep can become a conversation. I build and run the server behind
+      SleepRoutine’s sleep coach at Asleep. The models, app and launch are a team effort.
+    </p>
+    <a href="https://play.google.com/store/apps/details?id=ai.asleep.android_aaron">SleepRoutine on Google Play</a>
+  </section>
+
+  <section class="project-card" id="listener">
+    <h2>Listener.AI</h2>
+    <p>
+      Meeting summaries with fewer factual errors. I replaced the default summarizer after an
+      AI-judged blind comparison on 11 Korean meetings: errors fell from 41 to 22, for about a cent
+      more per meeting. I also made missing stretches of transcript visible to the reader.
+      A colleague built the first working version; I maintain and extend the tool.
+    </p>
+    <div class="project-links">
+      <a href="https://github.com/asleep-ai/listener-ai/pull/261">Summary comparison and change</a>
+      <a href="https://github.com/asleep-ai/listener-ai/pull/198">Transcript checks</a>
+    </div>
+  </section>
+
+  <section class="project-card" id="sleep-sdk">
+    <h2>Sleep recording recovery</h2>
+    <p>
+      An iPhone alarm could end a night’s recording while the app still said it was tracking.
+      I reproduced the interruption. Our React Native sleep SDK now lets the app resume
+      recording when reopened. Recording starts again from that point.
+    </p>
+    <div class="project-links">
+      <a href="https://github.com/asleep-ai/asleep-sdk-react-native/issues/72">The reproduced failure</a>
+      <a href="https://github.com/asleep-ai/asleep-sdk-react-native/pull/73">The SDK recovery</a>
+    </div>
+  </section>
 
   <section class="project-card" id="sleephub">
     <h2>SleepHub</h2>
     <p>
-      At Asleep, I work on a bedside device that tracks sleep from sound. The part I find
-      interesting is what happens between a prediction and a physical change in the room,
-      like dimming a light or adjusting the temperature.
+      Track sleep from breathing sounds at the bedside. At Asleep, I work on SleepHub’s
+      device integration, morning reports and voice agents with the product and engineering teams.
     </p>
     <div class="project-links">
       <a href="https://www.asleep.ai/product/sleephub" hreflang="ko">SleepHub at Asleep (Korean)</a>
       <a href="https://doi.org/10.1016/j.sleep.2025.106533">Research on shared bedrooms</a>
+    </div>
+  </section>
+
+  <section class="project-card" id="agent-infra">
+    <h2>Agent infrastructure</h2>
+    <p>
+      I like agents that do a bounded job and show their work. I built two public GitHub
+      workflows for my team. The release notes workflow gives maintainers a first draft across more than ten repositories.
+      The other reviews pull requests in a read-only sandbox. It can leave comments,
+      but it can’t approve or merge.
+    </p>
+    <div class="project-links">
+      <a href="https://github.com/asleep-ai/actions/tree/main/release-notes">Release notes action</a>
+      <a href="https://github.com/asleep-ai/actions/tree/main/codex-review">Review workflow</a>
+      <a href="https://github.com/keenranger/skills">Agent skills</a>
+      <a href="/writing/agents-need-control-planes/">Notes on agent control planes</a>
     </div>
   </section>
 
@@ -61,22 +112,6 @@ import Base from '../layouts/Base.astro';
       I can edit the same file. I choose what to share here.
     </p>
     <a href="/direction/">How I think about agent memory</a>
-  </section>
-
-  <section class="project-card" id="agent-infra">
-    <h2>Agent infrastructure</h2>
-    <p>
-      I like agents that do a bounded job and show their work. I built two public GitHub
-      workflows for my team. The release notes workflow gives maintainers a first draft across more than ten repositories.
-      The other reviews pull requests in a read-only sandbox. It can leave comments,
-      but it can’t approve or merge.
-    </p>
-    <div class="project-links">
-      <a href="https://github.com/asleep-ai/actions/tree/main/release-notes">Release notes action</a>
-      <a href="https://github.com/asleep-ai/actions/tree/main/codex-review">Review workflow</a>
-      <a href="https://github.com/keenranger/skills">Agent skills</a>
-      <a href="/writing/agents-need-control-planes/">Notes on agent control planes</a>
-    </div>
   </section>
 
   <section class="project-card" id="open-wall">

@@ -49,8 +49,13 @@ const sections = ['Biography', 'Experience', 'Education', 'Projects', 'Publicati
     <div class="content">
       <section id="biography">
         <h2>Biography</h2>
+        <p id="summary-outcome">
+          <strong>Meeting summaries got facts wrong.</strong> At Asleep, I
+          <a href="https://github.com/asleep-ai/listener-ai/pull/261">replaced Listener.AI’s default summarizer</a>
+          after an AI-judged blind comparison of 11 Korean meetings: flagged errors fell from 41 to 22.
+        </p>
         <p>
-          At <a href="https://www.asleep.ai/en/home">Asleep</a> in Seoul, I build the server behind SleepRoutine’s sleep coach.
+          At <a href="https://www.asleep.ai/en/home">Asleep</a> in Seoul, I build and run the server behind SleepRoutine’s sleep coach.
           The app tracks sleep from breathing sounds and has <a href="https://play.google.com/store/apps/details?id=ai.asleep.android_aaron">50,000+ downloads on Google Play</a>.
         </p>
         <p>
@@ -109,6 +114,14 @@ const sections = ['Biography', 'Experience', 'Education', 'Projects', 'Publicati
 
       <section id="projects">
         <h2>Selected projects <a href="/projects/">All projects</a></h2>
+        <ProfileEntry name="Listener.AI" image="asleep.png" url="https://github.com/asleep-ai/listener-ai">
+          <p>
+            Read a meeting summary with fewer factual errors, and see where the transcript needs a second look.
+            I evaluated and replaced the <a href="https://github.com/asleep-ai/listener-ai/pull/261">default summarizer</a>
+            and added <a href="https://github.com/asleep-ai/listener-ai/pull/198">transcript gap checks</a> as a maintainer.
+            <a href="/projects/#listener">See the work</a>.
+          </p>
+        </ProfileEntry>
         <ProfileEntry name="HealthDrop" image="healthdrop.jpg" url="/healthdrop/">
           <p>
             Export Apple Health data as JSON. The <a href="https://github.com/keenranger/healthdrop-skills">OpenClaw skill</a>
