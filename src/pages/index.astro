@@ -50,9 +50,9 @@ const sections = ['Biography', 'Experience', 'Education', 'Projects', 'Publicati
       <section id="biography">
         <h2>Biography</h2>
         <p id="summary-outcome">
-          <strong>The app said it was tracking. The microphone had stopped.</strong>
-          At Asleep, I reproduced the failure and let React Native apps call the existing native
-          recovery method in the foreground. <a href="/projects/#sleep-sdk">See the SDK change</a>.
+          <strong>Control the lights without a separate hub.</strong>
+          At Asleep, I <a href="/projects/#bluetooth-lighting">reverse engineered Bluetooth lighting control</a>
+          from an open-source starting point and verified it on real lights. A second product reuses the library.
         </p>
         <p>
           <strong>A question about your sleep becomes a conversation.</strong>
@@ -79,6 +79,11 @@ const sections = ['Biography', 'Experience', 'Education', 'Projects', 'Publicati
       <section id="experience">
         <h2>Experience</h2>
         <ProfileEntry name="Asleep" image="asleep.png" url="https://www.asleep.ai/en/home" period="Nov 2023 – Present" detail="MLOps Engineer">
+          <p>
+            <strong>Shorter waits for Matter commands in one tested setup.</strong>
+            I <a href="/projects/#matter-compatibility">diagnosed a compatibility problem</a>
+            and verified faster command responses on one hub-and-curtain setup.
+          </p>
           <p>
             <strong>React Native apps can request native recording recovery in the foreground.</strong>
             I <a href="https://github.com/asleep-ai/asleep-sdk-react-native/issues/72">reproduced the silent failure</a>

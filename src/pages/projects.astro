@@ -4,9 +4,26 @@ import Base from '../layouts/Base.astro';
 
 <Base title="Projects" description="Device compatibility, AI services and developer tools at Asleep and TJLABS, followed by Hankyeol Kyung’s independent projects.">
   <h1>Projects</h1>
-  <p class="subtitle">Device failures, AI services and tools for the team. Independent projects follow below.</p>
+  <p class="subtitle">Device interoperability, AI services and tools for the team. Independent projects follow below.</p>
 
   <h2 id="company-work">Company work</h2>
+
+  <section class="project-card" id="bluetooth-lighting">
+    <h3>Control lights without a separate hub</h3>
+    <p>
+      At Asleep, I reverse engineered Bluetooth lighting control from an open-source starting point
+      and built a library verified on real lights. It controls them without a separate hub,
+      and a second product reuses the library.
+    </p>
+  </section>
+
+  <section class="project-card" id="matter-compatibility">
+    <h3>Shorter waits for Matter commands</h3>
+    <p>
+      I diagnosed a Matter compatibility problem at Asleep and verified faster command responses
+      on one hub-and-curtain setup.
+    </p>
+  </section>
 
   <section class="project-card" id="sleep-sdk">
     <h3>Let React Native apps request recording recovery</h3>
