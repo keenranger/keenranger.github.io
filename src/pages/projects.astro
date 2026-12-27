@@ -2,25 +2,47 @@
 import Base from '../layouts/Base.astro';
 ---
 
-<Base title="Projects" description="SleepRoutine, Listener.AI, sleep SDKs and SleepHub at Asleep, followed by Hankyeol Kyung’s independent projects.">
+<Base title="Projects" description="Device compatibility, AI services and developer tools at Asleep and TJLABS, followed by Hankyeol Kyung’s independent projects.">
   <h1>Projects</h1>
-  <p class="subtitle">Work on sleep products and developer tools at Asleep, followed by my independent projects.</p>
+  <p class="subtitle">Device failures, AI services and tools for the team. Independent projects follow below.</p>
 
-  <section class="project-card" id="sleeproutine">
-    <h2>SleepRoutine</h2>
+  <h2 id="company-work">Company work</h2>
+
+  <section class="project-card" id="sleep-sdk">
+    <h3>Let React Native apps request recording recovery</h3>
+    <p>
+      An iPhone alarm could stop recording while the app still said it was tracking.
+      At Asleep, I reproduced the failure and exposed the existing native <code>resumeTracking()</code>
+      method through the React Native SDK. Apps can call it after returning to the foreground.
+      The bridge shipped in v1.1.0; audio from the gap stays lost.
+    </p>
+    <div class="project-links">
+      <a href="https://github.com/asleep-ai/asleep-sdk-react-native/issues/72">Reproduction and local recovery test</a>
+      <a href="https://github.com/asleep-ai/asleep-sdk-react-native/pull/73">Merged SDK change</a>
+      <a href="https://github.com/asleep-ai/asleep-sdk-react-native/releases/tag/v1.1.0">v1.1.0 release</a>
+    </div>
+  </section>
+
+  <section class="project-card" id="sleephub">
+    <h3 id="sleeproutine">A conversation about your sleep</h3>
     <p>
       A question about your sleep can become a conversation. I build and run the server behind
-      SleepRoutine’s sleep coach at Asleep. The models, app and launch are a team effort.
+      SleepRoutine’s sleep coach at Asleep, and work on SleepHub’s voice agents and device integration.
+      The models, apps and launches are a team effort.
     </p>
-    <a href="https://play.google.com/store/apps/details?id=ai.asleep.android_aaron">SleepRoutine on Google Play</a>
+    <div class="project-links">
+      <a href="https://play.google.com/store/apps/details?id=ai.asleep.android_aaron">SleepRoutine on Google Play</a>
+      <a href="https://www.asleep.ai/product/sleephub" hreflang="ko">SleepHub at Asleep (Korean)</a>
+    </div>
   </section>
 
   <section class="project-card" id="listener">
-    <h2>Listener.AI</h2>
+    <h3>Fewer errors in meeting summaries</h3>
     <p>
-      Meeting summaries with fewer factual errors. I replaced the default summarizer after an
-      AI-judged blind comparison on 11 Korean meetings: errors fell from 41 to 22, for about a cent
-      more per meeting. I also made missing stretches of transcript visible to the reader.
+      At Asleep, I replaced Listener.AI’s default summarizer after an
+      AI-judged blind comparison on 11 Korean meetings: total flagged errors fell from 41 to 22, for about a cent
+      more per meeting. Saved model choices stayed in place. I also added checks that flag
+      missing stretches of transcript for the reader.
       A colleague built the first working version; I maintain and extend the tool.
     </p>
     <div class="project-links">
@@ -29,37 +51,25 @@ import Base from '../layouts/Base.astro';
     </div>
   </section>
 
-  <section class="project-card" id="sleep-sdk">
-    <h2>Sleep recording recovery</h2>
+  <section class="project-card" id="bluetooth-compatibility">
+    <h3>Why Android 12 missed our beacons</h3>
     <p>
-      An iPhone alarm could end a night’s recording while the app still said it was tracking.
-      I reproduced the interruption. Our React Native sleep SDK now lets the app resume
-      recording when reopened. Recording starts again from that point.
+      At TJLABS, our app missed Bluetooth beacons on Android 12. A teammate
+      traced the problem to a dependency’s permission setting. I explained the fix and
+      contributed it to the Flutter package’s documentation; maintainers merged the change.
     </p>
     <div class="project-links">
-      <a href="https://github.com/asleep-ai/asleep-sdk-react-native/issues/72">The reproduced failure</a>
-      <a href="https://github.com/asleep-ai/asleep-sdk-react-native/pull/73">The SDK recovery</a>
-    </div>
-  </section>
-
-  <section class="project-card" id="sleephub">
-    <h2>SleepHub</h2>
-    <p>
-      Track sleep from breathing sounds at the bedside. At Asleep, I work on SleepHub’s
-      device integration, morning reports and voice agents with the product and engineering teams.
-    </p>
-    <div class="project-links">
-      <a href="https://www.asleep.ai/product/sleephub" hreflang="ko">SleepHub at Asleep (Korean)</a>
-      <a href="https://doi.org/10.1016/j.sleep.2025.106533">Research on shared bedrooms</a>
+      <a href="https://github.com/PhilipsHue/flutter_reactive_ble/pull/554">Merged compatibility guidance</a>
+      <a href="https://github.com/keenranger/keenranger/blob/main/post/Flutter-flutter_reactive_ble-Android-12-스캔-오류/index.md" hreflang="ko">Investigation write-up (Korean)</a>
     </div>
   </section>
 
   <section class="project-card" id="agent-infra">
-    <h2>Agent infrastructure</h2>
+    <h3>Give release maintainers a first draft</h3>
     <p>
-      I like agents that do a bounded job and show their work. I built two public GitHub
-      workflows for my team. The release notes workflow gives maintainers a first draft across more than ten repositories.
-      The other reviews pull requests in a read-only sandbox. It can leave comments,
+      At Asleep, I built and rolled out a release notes workflow across more than ten repositories.
+      Maintainers get a summary of the changes to start from. I also built a workflow that
+      reviews pull requests in a read-only sandbox. It can leave comments,
       but it can’t approve or merge.
     </p>
     <div class="project-links">
@@ -70,8 +80,10 @@ import Base from '../layouts/Base.astro';
     </div>
   </section>
 
+  <h2 id="independent-projects">Independent projects</h2>
+
   <section class="project-card" id="healthdrop">
-    <h2>HealthDrop</h2>
+    <h3>HealthDrop</h3>
     <p>
       I wanted to ask questions about my own sleep and exercise history. HealthDrop turns
       the Apple Health records you choose into JSON files. A companion skill lets OpenClaw
@@ -85,7 +97,7 @@ import Base from '../layouts/Base.astro';
   </section>
 
   <section class="project-card" id="gather">
-    <h2>Gather</h2>
+    <h3>Gather</h3>
     <p>
       An iPhone photo reached ChatGPT Dot through Gather’s test deployment.
       Dot described the keyboard, cups and cables on the desk.
@@ -97,7 +109,7 @@ import Base from '../layouts/Base.astro';
   </section>
 
   <section class="project-card" id="dots-lens">
-    <h2>Dots Lens for G2</h2>
+    <h3>Dots Lens for G2</h3>
     <p>
       A Codex message in view on Even G2. The preview delivered it through native MCP.
     </p>
@@ -105,7 +117,7 @@ import Base from '../layouts/Base.astro';
   </section>
 
   <section class="project-card" id="knowledge-os">
-    <h2>Knowledge OS</h2>
+    <h3>Knowledge OS</h3>
     <p>
       My notes live in Markdown files, with Git keeping track of changes. When I return to a
       project, an agent can read the reasoning behind an old decision. If the decision changes,
@@ -115,7 +127,7 @@ import Base from '../layouts/Base.astro';
   </section>
 
   <section class="project-card" id="open-wall">
-    <h2>Open Wall</h2>
+    <h3>Open Wall</h3>
     <p>
       A room is hard to photograph from inside it. This experiment uses an image model to
       combine three to five photographs from different angles into a single view of the room.
@@ -124,7 +136,7 @@ import Base from '../layouts/Base.astro';
   </section>
 
   <section class="project-card" id="patient-family-sharing">
-    <h2>Patient–family record sharing</h2>
+    <h3>Patient–family record sharing</h3>
     <p>
       An early design for the days after a hospital visit. A patient writes down
       appointments, instructions and questions, then chooses what to share with a family
@@ -133,7 +145,7 @@ import Base from '../layouts/Base.astro';
   </section>
 
   <section class="project-card" id="workflow-tools">
-    <h2>Workflow tools</h2>
+    <h3>Workflow tools</h3>
     <p>
       I keep my <a href="https://github.com/keenranger/dotfiles">development environment</a>
       in Git and publish <a href="https://github.com/keenranger/tossinvest-skills">skills for the Toss Securities API</a>.
@@ -143,7 +155,7 @@ import Base from '../layouts/Base.astro';
   </section>
 
   <section class="project-card" id="4anyone">
-    <h2>4anyone</h2>
+    <h3>4anyone</h3>
     <p>
       For this capstone project I worked on automatic shifting for a bicycle.
       Each gear has its own range of pedaling speeds. The controller shifts when
@@ -154,7 +166,8 @@ import Base from '../layouts/Base.astro';
 </Base>
 
 <style>
-  .project-card { scroll-margin-top: 12px; }
-  h2 { margin-top: 0; font-size: 22px; }
+  .project-card, h3[id] { scroll-margin-top: 12px; }
+  h2 { margin-top: 40px; font-size: 27px; }
+  h3 { margin-top: 0; font-size: 22px; }
   p { line-height: 1.7; }
 </style>

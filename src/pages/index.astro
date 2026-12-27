@@ -14,7 +14,7 @@ const sections = ['Biography', 'Experience', 'Education', 'Projects', 'Publicati
       <div>
         <h1>Hankyeol Kyung</h1>
         <div class="korean" lang="ko">경한결</div>
-        <div class="role">MLOps Engineer · AI&nbsp;Systems&nbsp;&amp;&nbsp;Platform</div>
+        <div class="role">AI&nbsp;Services · Device&nbsp;Integration</div>
         <div class="location">Seoul, South Korea</div>
       </div>
       <div class="social">
@@ -50,17 +50,19 @@ const sections = ['Biography', 'Experience', 'Education', 'Projects', 'Publicati
       <section id="biography">
         <h2>Biography</h2>
         <p id="summary-outcome">
-          <strong>Meeting summaries got facts wrong.</strong> At Asleep, I
-          <a href="https://github.com/asleep-ai/listener-ai/pull/261">replaced Listener.AI’s default summarizer</a>
-          after an AI-judged blind comparison of 11 Korean meetings: flagged errors fell from 41 to 22.
+          <strong>The app said it was tracking. The microphone had stopped.</strong>
+          At Asleep, I reproduced the failure and let React Native apps call the existing native
+          recovery method in the foreground. <a href="/projects/#sleep-sdk">See the SDK change</a>.
         </p>
         <p>
-          At <a href="https://www.asleep.ai/en/home">Asleep</a> in Seoul, I build and run the server behind SleepRoutine’s sleep coach.
-          The app tracks sleep from breathing sounds and has <a href="https://play.google.com/store/apps/details?id=ai.asleep.android_aaron">50,000+ downloads on Google Play</a>.
+          <strong>A question about your sleep becomes a conversation.</strong>
+          I build and run the server behind <a href="/projects/#sleeproutine">SleepRoutine’s sleep coach</a>
+          and work on voice agents for SleepHub, our bedside sleep tracker.
         </p>
         <p>
-          I also work on device integration, morning reports and voice agents for
-          <a href="https://www.asleep.ai/product/sleephub">SleepHub</a>, our bedside sleep tracker.
+          <strong>Meeting summaries get fewer facts wrong.</strong>
+          I <a href="/projects/#listener">replaced Listener.AI’s default summarizer</a>
+          after a blind, AI-judged comparison of 11 Korean meetings: total flagged errors fell from 41 to 22.
         </p>
         <p>
           In graduate school, I studied whether two phones could tell if they were near each
@@ -78,26 +80,40 @@ const sections = ['Biography', 'Experience', 'Education', 'Projects', 'Publicati
         <h2>Experience</h2>
         <ProfileEntry name="Asleep" image="asleep.png" url="https://www.asleep.ai/en/home" period="Nov 2023 – Present" detail="MLOps Engineer">
           <p>
-            <strong>Meeting summaries with 46% fewer factual errors.</strong> I <a href="https://github.com/asleep-ai/listener-ai/pull/261">replaced
-            Listener.AI’s default summarizer</a> after an AI-judged blind test on 11 Korean meetings. Errors fell from 41 to 22,
-            for about a cent more per meeting.
+            <strong>React Native apps can request native recording recovery in the foreground.</strong>
+            I <a href="https://github.com/asleep-ai/asleep-sdk-react-native/issues/72">reproduced the silent failure</a>
+            and <a href="https://github.com/asleep-ai/asleep-sdk-react-native/pull/73">exposed the existing native
+            <code>resumeTracking()</code> call through our React Native SDK</a>.
+            The bridge shipped in <a href="https://github.com/asleep-ai/asleep-sdk-react-native/releases/tag/v1.1.0">v1.1.0</a>.
+          </p>
+          <p>
+            <strong>Sleep questions reach a conversational coach.</strong>
+            I build and run the server behind <a href="https://play.google.com/store/apps/details?id=ai.asleep.android_aaron">SleepRoutine’s sleep coach</a>
+            and work on <a href="https://www.asleep.ai/product/sleephub">SleepHub’s</a> voice agents and device integration.
+            The models, apps and launches are a team effort.
+          </p>
+          <p>
+            <strong>Fewer factual errors in a blind summary comparison.</strong>
+            I <a href="https://github.com/asleep-ai/listener-ai/pull/261">replaced Listener.AI’s default summarizer</a>
+            after the comparison, for about a cent more per meeting, while preserving saved model choices.
+            A colleague built the original tool; I maintain and extend it.
           </p>
           <p>
             <strong>Release notes arrive as a first draft across more than ten repositories.</strong>
             Maintainers can start with a summary of the changes in a release. I built and rolled out the
             <a href="https://github.com/asleep-ai/actions/tree/main/release-notes">GitHub Action</a> that writes it.
           </p>
-          <p>
-            <strong>Sleep tracking can resume after an iPhone alarm interrupts recording.</strong>
-            I <a href="https://github.com/asleep-ai/asleep-sdk-react-native/issues/72">reproduced the interruption</a>.
-            Our React Native SDK now <a href="https://github.com/asleep-ai/asleep-sdk-react-native/pull/73">lets apps
-            resume recording when reopened</a>. Recording picks up from that point.
-          </p>
         </ProfileEntry>
         <ProfileEntry name="TJLABS" image="tjlabs.png" url="https://www.tjlabscorp.com/" period="Mar 2020 – Oct 2023" detail="Indoor positioning and backend engineering">
           <p>
             As an early team member, I built Bluetooth positioning services and helped move location
             calculations from phones to the cloud.
+          </p>
+          <p>
+            <strong>Android 12 hid the beacons our app needed.</strong>
+            A teammate traced the failure to a dependency’s permission setting. I
+            <a href="https://github.com/PhilipsHue/flutter_reactive_ble/pull/554">documented the fix upstream</a>;
+            maintainers merged it.
           </p>
         </ProfileEntry>
       </section>
@@ -113,15 +129,7 @@ const sections = ['Biography', 'Experience', 'Education', 'Projects', 'Publicati
       </section>
 
       <section id="projects">
-        <h2>Selected projects <a href="/projects/">All projects</a></h2>
-        <ProfileEntry name="Listener.AI" image="asleep.png" url="https://github.com/asleep-ai/listener-ai">
-          <p>
-            Read a meeting summary with fewer factual errors, and see where the transcript needs a second look.
-            I evaluated and replaced the <a href="https://github.com/asleep-ai/listener-ai/pull/261">default summarizer</a>
-            and added <a href="https://github.com/asleep-ai/listener-ai/pull/198">transcript gap checks</a> as a maintainer.
-            <a href="/projects/#listener">See the work</a>.
-          </p>
-        </ProfileEntry>
+        <h2>Independent projects <a href="/projects/">All work</a></h2>
         <ProfileEntry name="HealthDrop" image="healthdrop.jpg" url="/healthdrop/">
           <p>
             Export Apple Health data as JSON. The <a href="https://github.com/keenranger/healthdrop-skills">OpenClaw skill</a>
