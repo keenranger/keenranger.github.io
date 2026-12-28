@@ -3,13 +3,14 @@ import Base from '../layouts/Base.astro';
 import { profiles } from '../data/profile';
 ---
 
-<Base title="Links" description="Hankyeol Kyung on GitHub, LinkedIn, ORCID and X.">
+<Base title="Links and JMY community" description="Find Hankyeol Kyung (경한결) on GitHub, LinkedIn, ORCID and X, and in the JMY member directory.">
   <h1>Links</h1>
-  <p class="subtitle">Find my code, professional profile and research.</p>
+  <p class="subtitle">Find my code, professional profile, research and community.</p>
   <div class="links-list">
     {profiles.map(({ name, url, label }) => (
       <a href={url} rel="me">{name}<span class="desc">{label}</span></a>
     ))}
+    <a href="https://jmy-org.github.io/#hankyeol-kyung">JMY<span class="desc">My entry in the JMY member directory</span></a>
     <a href="https://www.asleep.ai/en/home">Asleep<span class="desc">Where I work on SleepRoutine, SleepHub and platform services</span></a>
   </div>
 </Base>

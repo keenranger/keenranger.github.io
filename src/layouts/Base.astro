@@ -5,28 +5,32 @@ interface Props {
   title: string;
   description?: string;
   wide?: boolean;
+  type?: 'website' | 'article';
 }
 
 const {
   title,
-  description = 'Hankyeol Kyung (경한결) works on platform engineering and MLOps at Asleep in Seoul, from the cost of better meeting summaries to recovering an interrupted sleep session.',
+  description = 'Hankyeol Kyung (경한결), MLOps engineer at Asleep in Seoul. AI services, Bluetooth lighting control, device integration and evidence from engineering work.',
   wide = false,
+  type = 'website',
 } = Astro.props;
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
-const canonicalUrl = new URL(currentPath, Astro.site);
+const isNotFound = currentPath === '/404' || currentPath === '/404.html';
+const canonicalPath = isNotFound ? '/404.html' : currentPath === '/' ? '/' : `${currentPath}/`;
+const canonicalUrl = new URL(canonicalPath, Astro.site);
 const socialImageUrl = new URL('/og-image.png', Astro.site);
 const socialImageAlt = 'Hankyeol Kyung, platform engineering and MLOps in Seoul. From audio to meeting summaries and sleep reports.';
-const ogTitle = title === 'Hankyeol Kyung' ? title : `${title} | Hankyeol Kyung`;
+const ogTitle = currentPath === '/' ? title : `${title} | Hankyeol Kyung`;
 
 const nav = [
   { href: '/', label: 'Profile' },
-  { href: '/projects', label: 'Projects' },
-  { href: '/writing', label: 'Writing' },
+  { href: '/projects/', label: 'Projects' },
+  { href: '/writing/', label: 'Writing' },
 ];
 
 function isActive(href: string) {
   if (href === '/') return currentPath === '/';
-  return currentPath === href || currentPath.startsWith(href + '/');
+  return currentPath === href.slice(0, -1) || currentPath.startsWith(href);
 }
 ---
 
@@ -37,12 +41,15 @@ function isActive(href: string) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <meta name="author" content="Hankyeol Kyung" />
+    {isNotFound && <meta name="robots" content="noindex, follow" />}
     <meta property="og:title" content={ogTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content="Hankyeol Kyung" />
     <meta property="og:image" content={socialImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={socialImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={ogTitle} />
@@ -53,6 +60,7 @@ function isActive(href: string) {
     <meta name="theme-color" content="#ffffff" />
     <title>{ogTitle}</title>
     <link rel="canonical" href={canonicalUrl} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script is:inline>
       let theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
