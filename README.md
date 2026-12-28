@@ -33,6 +33,30 @@ pnpm preview    # preview built site
   HealthDrop, Gather and Dots Lens icons, and social icons from [Simple Icons](https://simpleicons.org/).
 - The [GitHub profile README](https://github.com/keenranger/keenranger) is maintained separately.
 
+## Search and discovery
+
+- `astro.config.mjs` sets the public origin, directory-style URLs and the official Astro sitemap integration.
+  `pnpm build` generates `dist/sitemap-index.xml` and `dist/sitemap-0.xml`; `public/robots.txt` advertises the index.
+- `src/layouts/Base.astro` supplies canonical URLs, search descriptions and Open Graph/Twitter metadata.
+  Use a specific title and description on each landing page and `type="article"` for essays and case studies.
+  The 404 page is marked `noindex` and excluded from the generated sitemap.
+- Link new writing from the homepage, Writing and the relevant project. Keep company/device outcomes first.
+  The Listener.AI case study is based on [public PR #261](https://github.com/asleep-ai/listener-ai/pull/261);
+  its 41 and 22 counts are AI-reviewer flags on 11 meetings, not production error rates.
+- Links connects to [Hankyeol's JMY member entry](https://jmy-org.github.io/#hankyeol-kyung).
+  JMY already links back to this site. No visitor tracker is included.
+
+To assess discovery after an authorized release, compare equivalent 28-day windows in an existing
+Search Console property, if available: impressions, clicks and CTR for the profile and case-study URLs,
+separating name searches from queries about Korean meeting summary evaluation. Record the release date,
+indexing status and query/page filters; compare counts before percentages when traffic is small.
+Do not infer a ranking or traffic gain from a sitemap, an isolated search result or successful deployment.
+GitHub repository traffic measures visits to the repository, not this Pages site.
+JMY's existing `utm_source=jmy-org` link identifies a route but does not count arrivals without a
+measurement source. If no existing site/referral dataset is available, report that gap rather than
+adding a tracker or changing accounts. Search visibility remains measurable through an existing
+Search Console property; referral volume remains unknown without separate authorization for measurement.
+
 ## Deploy
 
 Push to `main` triggers GitHub Actions build + deploy to GitHub Pages.

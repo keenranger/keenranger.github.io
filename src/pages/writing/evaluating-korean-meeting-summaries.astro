@@ -1,0 +1,110 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+
+<Base
+  title="Evaluating Korean meeting summaries with a blind AI comparison"
+  description="How 11 Korean meetings informed Listener.AI’s default summarizer: 41 versus 22 AI-flagged factual errors, cost tradeoffs and evaluation limits."
+  type="article"
+>
+  <article>
+    <h1>Evaluating Korean meeting summaries with a blind AI comparison</h1>
+    <p class="subtitle">Listener.AI case study · <time datetime="2026-12-29">December 29, 2026</time></p>
+
+    <p>
+      A meeting summary can read smoothly and still turn a tentative suggestion into a decision.
+      For engineers choosing a summarization model, that makes factual faithfulness a useful
+      comparison target. In Listener.AI at Asleep, I changed the default summarizer after a
+      blind, AI-judged comparison of 11 Korean meetings. Across that sample, reviewers flagged
+      41 factual errors in one model’s summaries and 22 in the other’s.
+    </p>
+    <p>
+      The public record is <a href="https://github.com/asleep-ai/listener-ai/pull/261">Listener.AI PR #261</a>.
+      This case study uses its aggregate results and implementation scope. It does not reproduce
+      meeting transcripts or private evaluation material.
+    </p>
+
+    <h2>Hold the task steady and compare against the transcript</h2>
+    <p>
+      The comparison used 11 real Korean meeting transcripts, ranging from about 6,000 to
+      127,000 characters. Both models received the app’s summary prompt and its
+      <code>medium</code> thinking level. Independent Opus reviewers scored each pair against
+      the full transcript in a blind A/B comparison. These were AI reviewers, not human raters.
+    </p>
+    <p>
+      The PR reports faithfulness, coverage, action items and usefulness alongside factual-error
+      counts. That combination matters: a shorter summary could avoid some errors by omitting
+      useful content. The comparison also recorded cost and latency to make the model choice
+      an engineering tradeoff rather than a score alone.
+    </p>
+
+    <h2>Read the result together with its cost</h2>
+    <div class="results" role="region" aria-label="Summary model comparison" tabindex="0">
+      <table>
+        <caption>PR #261’s offline comparison on 11 Korean meetings</caption>
+        <thead>
+          <tr>
+            <th scope="col">Reported measure</th>
+            <th scope="col">gemini-3.8-flash</th>
+            <th scope="col">gemini-4-hydrogen</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Total factual-error flags</th><td>41</td><td>22</td></tr>
+          <tr><th scope="row">Meetings won</th><td>1</td><td>10</td></tr>
+          <tr><th scope="row">Cost per meeting at reported list prices</th><td>$0.039</td><td>$0.052</td></tr>
+          <tr><th scope="row">Median latency</th><td>19 seconds</td><td>20 seconds</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      The model identifiers and prices above are those reported in the PR, not a current pricing
+      guide. In that comparison, the additional cost was $0.013 per meeting. The reported latency
+      medians were close, but they do not describe a production latency distribution.
+    </p>
+    <p>
+      The PR describes errors involving tentative points becoming decisions and misheard names
+      being “corrected.” It also reports English labels from the prompt example appearing in
+      Korean summaries. These are useful failure categories to look for when evaluating a
+      Korean meeting summarizer; fluency alone would not catch all of them.
+    </p>
+
+    <h2>Change the default without replacing a saved choice</h2>
+    <p>
+      I used the comparison to change Listener.AI’s default summary model and update the
+      model selector, pricing table and documentation. Existing saved model choices stayed
+      in place. Agent chat used a separate model setting and was outside this change.
+      A colleague built Listener.AI’s first working version; my contribution here was the
+      evaluation and default-model change as part of maintaining and extending the tool.
+    </p>
+
+    <h2>Keep the conclusion within the evidence</h2>
+    <p>
+      The 41 and 22 are total error flags from AI reviewers over a small offline sample.
+      They are not production error rates, human judgments, or a measure of transcription
+      accuracy. The public PR does not establish statistical significance or show that the
+      result generalizes to other languages, meeting types or prompts. Both models still had
+      flagged errors.
+    </p>
+    <p>
+      For a similar model decision, this is a useful starting pattern: compare on the same
+      source material, inspect concrete failure categories, and keep quality, cost and latency
+      together. A human review of a separate meeting sample would be a useful next check before
+      making broader quality claims. That check is not part of the result reported here.
+    </p>
+
+    <p>
+      <a href="/projects/#listener">Listener.AI and my other engineering work</a>
+      · <a href="/writing/">More writing</a>
+    </p>
+  </article>
+</Base>
+
+<style>
+  .results { overflow-x: auto; margin-block: 24px; }
+  .results:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 5px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  caption { text-align: left; margin-bottom: 12px; color: var(--color-muted); }
+  th, td { text-align: left; vertical-align: top; padding: 12px; border-bottom: 1px solid var(--color-border); }
+  th { font-weight: 600; }
+</style>
