@@ -131,6 +131,7 @@
   .content section + section { margin-top: 15pt; }
   .content p, .content .entry, .content .aside, .content li, .content li span { font-size: 10.5pt; line-height: 1.4; }
   .content p { margin-bottom: 4pt; }
+  .content .aside { break-inside: avoid; }
   .content li { break-inside: avoid; margin-bottom: 8pt; }
   .print-contact a, .content a { text-decoration: none; color: inherit; }
 }
