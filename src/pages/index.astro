@@ -73,6 +73,18 @@ const sections = ['Biography', 'Selected work', 'Experience', 'Education', 'Proj
           and verified them on real lights. A second product now uses the library.
         </p>
 
+        <h3>Designing APIs that tell developers what happened</h3>
+        <p>
+          Is a breathing metric zero, or is the data missing? In
+          <a href="https://github.com/asleep-ai/pysleep/pull/14">Asleep’s Python library</a>,
+          I made the sleep stage calculator return <code>None</code> for breathing metrics because sleep stages alone can’t tell us how someone breathed.
+        </p>
+        <p>
+          The same question comes up when an app shows no sleep reports. Did the search fail, or did it find nothing?
+          I <a href="https://github.com/asleep-ai/asleep-sdk-react-native/pull/77">redesigned our React Native SDK</a>
+          so a failed request raises an error and a successful search with no reports returns an empty list.
+        </p>
+
         <h3>Bringing AI into everyday products</h3>
         <p>
           What can sound tell us about sleep when two people share a room?
@@ -81,6 +93,8 @@ const sections = ['Biography', 'Selected work', 'Experience', 'Education', 'Proj
           <a href="/projects/#sleeproutine">conversations with a sleep coach</a> and SleepHub’s morning reports.
         </p>
         <p>
+          For recorded meetings in Listener.AI, I <a href="/projects/#transcription">separated transcription from summarization</a>
+          so people can switch speech recognition providers and keep their preferred summarizer.
           I also <a href="https://github.com/livekit/agents/pull/4511">extended LiveKit Agents</a>
           so developers can stream custom events from LangGraph alongside model messages.
         </p>
@@ -100,19 +114,6 @@ const sections = ['Biography', 'Selected work', 'Experience', 'Education', 'Proj
           after a <a href="/writing/evaluating-korean-meeting-summaries/">blind AI evaluation of 11 Korean meetings</a>
           flagged <strong>46% fewer factual errors</strong> with the new model, from 41 to 22, for about a cent more per meeting.
         </p>
-
-        <h3>Giving people new ways to work with AI</h3>
-        <p>
-          “How much did I sleep on the nights after a run?” I built <a href="/healthdrop/">HealthDrop</a>
-          to export Apple Health records so I could ask OpenClaw questions like this.
-          My <a href="#projects">other experiments</a> give an agent a view through an iPhone camera
-          or put a message on a pair of smart glasses.
-        </p>
-        <p>
-          At work, maintainers across more than ten repositories get a first draft of their release notes.
-          I built and rolled out the <a href="https://github.com/asleep-ai/actions/tree/main/release-notes">GitHub Action</a>
-          that writes it.
-        </p>
       </section>
 
       <section id="experience">
@@ -121,6 +122,10 @@ const sections = ['Biography', 'Selected work', 'Experience', 'Education', 'Proj
           <p>
             I work across AI services, mobile SDKs and device integration. Our team builds the models and ships the apps.
             I maintain <a href="/projects/#listener">Listener.AI</a>, a meeting tool a colleague started.
+          </p>
+          <p>
+            I built and rolled out a <a href="https://github.com/asleep-ai/actions/tree/main/release-notes">GitHub Action</a>
+            that drafts release notes for maintainers across more than ten repositories.
           </p>
           <p>
             I <a href="/projects/#matter-compatibility">diagnosed a Matter compatibility problem</a>
@@ -155,7 +160,7 @@ const sections = ['Biography', 'Selected work', 'Experience', 'Education', 'Proj
         <h2>Independent projects</h2>
         <ProfileEntry name="HealthDrop" image="healthdrop.jpg" url="/healthdrop/">
           <p>
-            Export Apple Health data as JSON. The <a href="https://github.com/keenranger/healthdrop-skills">OpenClaw skill</a>
+            “How much did I sleep on the nights after a run?” I built HealthDrop to export Apple Health data as JSON. The <a href="https://github.com/keenranger/healthdrop-skills">OpenClaw skill</a>
             lets you explore sleep, exercise and heart rate trends across weeks.
             <a href="https://apps.apple.com/us/app/healthdrop/id6772186624">View on the App Store</a>.
           </p>

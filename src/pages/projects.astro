@@ -25,6 +25,24 @@ import Base from '../layouts/Base.astro';
     </p>
   </section>
 
+  <section class="project-card" id="sleep-interfaces">
+    <h3>Give sleep apps an unambiguous answer</h3>
+    <p>
+      In Asleep’s Python library, I added a calculator for more than 30 sleep metrics.
+      When breathing data is unavailable, callers now get <code>None</code> and can distinguish missing data from zero.
+    </p>
+    <p>
+      In our React Native SDK v2, I gave React components and code outside React a shared view of tracking.
+      Both <code>useAsleep()</code> and <code>Asleep.getState()</code> derive their flags from the same state.
+      On iOS, apps can tell when tracking is paused or needs recovery.
+    </p>
+    <div class="project-links">
+      <a href="https://github.com/asleep-ai/pysleep/pull/14">Python metric definitions</a>
+      <a href="https://github.com/asleep-ai/asleep-sdk-react-native/pull/77">SDK state and error design</a>
+      <a href="https://github.com/asleep-ai/asleep-sdk-react-native/releases/tag/v2.0.0">SDK v2 release</a>
+    </div>
+  </section>
+
   <section class="project-card" id="sleep-sdk">
     <h3>Let React Native apps request recording recovery</h3>
     <p>
@@ -50,6 +68,18 @@ import Base from '../layouts/Base.astro';
     <div class="project-links">
       <a href="https://play.google.com/store/apps/details?id=ai.asleep.android_aaron">SleepRoutine on Google Play</a>
       <a href="https://www.asleep.ai/product/sleephub" hreflang="ko">SleepHub at Asleep (Korean)</a>
+    </div>
+  </section>
+
+  <section class="project-card" id="transcription">
+    <h3>Switch transcription providers and keep the same summarizer</h3>
+    <p>
+      In Listener.AI, I moved file formats, audio splitting and transcription behind a common interface.
+      I added Soniox as a third option for recorded meetings. People can opt in with their own API key or keep the existing automatic selection.
+      People can choose a speech recognition provider independently of the model that writes their summary.
+    </p>
+    <div class="project-links">
+      <a href="https://github.com/asleep-ai/listener-ai/pull/196">Transcription interface and provider selection</a>
     </div>
   </section>
 
@@ -188,4 +218,11 @@ import Base from '../layouts/Base.astro';
   h2 { margin-top: 40px; font-size: 27px; }
   h3 { margin-top: 0; font-size: 22px; }
   p { line-height: 1.7; }
+  @media print {
+    .project-card { break-inside: avoid; padding: 8pt 0; }
+    h2 { break-after: avoid; }
+    h3 { font-size: 13pt; margin-bottom: 4pt; }
+    p, .project-links, .project-card > a { font-size: 10.5pt; line-height: 1.4; }
+    p { margin: 4pt 0; }
+  }
 </style>
