@@ -85,6 +85,8 @@
   letter-spacing: -0.65px;
 }
 .content h2 a { font-size: 14px; font-weight: 500; letter-spacing: 0; }
+.content #selected-work > h3 { margin: 24px 0 8px; font-size: 19px; line-height: 1.35; break-after: avoid; }
+.content #selected-work > h2 + h3 { margin-top: 0; }
 .content p { line-height: 1.7; font-size: 17px; text-wrap: pretty; }
 .content a { text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); }
 .content a:hover { text-decoration-color: currentColor; }
@@ -125,10 +127,10 @@
   .identity h1 { font-size: 18pt; }
   .print-contact { margin: 4pt 0 16pt; font-size: 10pt; }
   .content h2 { font-size: 14pt; margin-bottom: 8pt; padding-bottom: 4pt; break-after: avoid; }
+  .content #selected-work > h3 { font-size: 11pt; margin: 7pt 0 3pt; }
   .content section + section { margin-top: 15pt; }
   .content p, .content .entry, .content .aside, .content li, .content li span { font-size: 10.5pt; line-height: 1.4; }
   .content p { margin-bottom: 4pt; }
   .content li { break-inside: avoid; margin-bottom: 8pt; }
   .print-contact a, .content a { text-decoration: none; color: inherit; }
-  #projects { break-before: page; }
 }

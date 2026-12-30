@@ -4,7 +4,7 @@ import ProfileEntry from '../components/ProfileEntry.astro';
 import { linkedInUrl, profiles, publications } from '../data/profile';
 import '../styles/profile.css';
 
-const sections = ['Biography', 'Experience', 'Education', 'Projects', 'Publications', 'Patents', 'Writing'];
+const sections = ['Biography', 'Selected work', 'Experience', 'Education', 'Projects', 'Publications', 'Patents', 'Writing'];
 ---
 
 <Base title="Hankyeol Kyung (경한결) — AI Services and Device Integration">
@@ -39,7 +39,7 @@ const sections = ['Biography', 'Experience', 'Education', 'Projects', 'Publicati
         </button>
       </div>
       <nav id="sections" aria-label="Profile sections">
-        {sections.map(label => <a href={`#${label.toLowerCase()}`}>{label}</a>)}
+        {sections.map(label => <a href={`#${label.toLowerCase().replace(' ', '-')}`}>{label}</a>)}
       </nav>
       <div class="print-contact">
         keenranger.github.io · github.com/keenranger · <a href={linkedInUrl}>{linkedInUrl.replace('https://www.', '')}</a>
@@ -50,29 +50,68 @@ const sections = ['Biography', 'Experience', 'Education', 'Projects', 'Publicati
       <section id="biography">
         <h2>Biography</h2>
         <p id="summary-outcome">
-          <strong>Control the lights without a separate hub.</strong>
-          At Asleep, I <a href="/projects/#bluetooth-lighting">reverse engineered Bluetooth lighting control</a>
-          from an open-source starting point and verified it on real lights. A second product reuses the library.
+          <strong>I build AI systems that understand and interact with the physical world.</strong>
+          In graduate school, I asked whether two phones could tell if their owners had been near each other.
+          Today at Asleep, I build and run the server behind
+          <a href="https://play.google.com/store/apps/details?id=ai.asleep.android_aaron">SleepRoutine’s sleep coach</a>
+          and work on voice agents for <a href="https://www.asleep.ai/product/sleephub">SleepHub</a>, our bedside sleep tracker.
+        </p>
+      </section>
+
+      <section id="selected-work">
+        <h2>Selected work <a href="/projects/">All work</a></h2>
+        <h3>From radio signals to connected devices</h3>
+        <p>
+          Two phones can pick up the same Bluetooth signals without talking to each other.
+          I studied how to use that overlap to <a href="https://www.ipnt.or.kr/2021proc/127">detect proximity</a>
+          and co-invented a <a href="https://patents.google.com/patent/US12745964B2/en">patented method</a> for verifying contact.
+          I also co-authored research on <a href="https://doi.org/10.1109/TITS.2024.3435523">tracking cars underground</a>.
         </p>
         <p>
-          <strong>A question about your sleep becomes a conversation.</strong>
-          I build and run the server behind <a href="/projects/#sleeproutine">SleepRoutine’s sleep coach</a>
-          and work on voice agents for SleepHub, our bedside sleep tracker.
+          At Asleep, I used Bluetooth to control lights without a separate hub.
+          Starting with open-source software, I <a href="/projects/#bluetooth-lighting">reverse engineered the controls</a>
+          and verified them on real lights. A second product now uses the library.
+        </p>
+
+        <h3>Bringing AI into everyday products</h3>
+        <p>
+          What can sound tell us about sleep when two people share a room?
+          I co-authored a <a href="https://doi.org/10.1016/j.sleep.2025.106533">study of that question</a>.
+          On the product side, I help people make sense of their night through
+          <a href="/projects/#sleeproutine">conversations with a sleep coach</a> and SleepHub’s morning reports.
         </p>
         <p>
-          <strong>Meeting summaries get fewer facts wrong.</strong>
-          I <a href="/projects/#listener">replaced Listener.AI’s default summarizer</a>
-          after a blind, AI-judged comparison of 11 Korean meetings: total flagged errors fell from 41 to 22.
+          I also <a href="https://github.com/livekit/agents/pull/4511">extended LiveKit Agents</a>
+          so developers can stream custom events from LangGraph alongside model messages.
+        </p>
+
+        <h3>Finding what software misses</h3>
+        <p>
+          An iPhone alarm stopped a recording. The app still said it was tracking.
+          I <a href="https://github.com/asleep-ai/asleep-sdk-react-native/issues/72">reproduced the interruption</a>
+          and <a href="https://github.com/asleep-ai/asleep-sdk-react-native/pull/73">exposed the native resume call</a>
+          in our <a href="https://github.com/asleep-ai/asleep-sdk-react-native/releases/tag/v1.1.0">React Native SDK</a>
+          so apps can restart recording when reopened.
         </p>
         <p>
-          In graduate school, I studied whether two phones could tell if they were near each
-          other by comparing the Bluetooth signals around them. At Asleep, I co-authored a study of
-          <a href="https://doi.org/10.1016/j.sleep.2025.106533">how well we can estimate sleep stages from sound</a>
-          when two people share a room.
+          A transcript can look complete even when speech is missing. After auditing 102 transcripts,
+          I made Listener.AI <a href="https://github.com/asleep-ai/listener-ai/pull/198">mark gaps for readers</a>.
+          I also <a href="https://github.com/asleep-ai/listener-ai/pull/261">changed the default summarizer</a>
+          after a <a href="/writing/evaluating-korean-meeting-summaries/">blind AI evaluation of 11 Korean meetings</a>
+          flagged <strong>46% fewer factual errors</strong> with the new model, from 41 to 22, for about a cent more per meeting.
+        </p>
+
+        <h3>Giving people new ways to work with AI</h3>
+        <p>
+          “How much did I sleep on the nights after a run?” I built <a href="/healthdrop/">HealthDrop</a>
+          to export Apple Health records so I could ask OpenClaw questions like this.
+          My <a href="#projects">other experiments</a> give an agent a view through an iPhone camera
+          or put a message on a pair of smart glasses.
         </p>
         <p>
-          Outside work, I build <a href="#projects">tools for AI agents</a>. I keep my own notes in
-          Markdown so I can see what an agent remembers, correct it, and pick up where we left off.
+          At work, maintainers across more than ten repositories get a first draft of their release notes.
+          I built and rolled out the <a href="https://github.com/asleep-ai/actions/tree/main/release-notes">GitHub Action</a>
+          that writes it.
         </p>
       </section>
 
@@ -80,33 +119,12 @@ const sections = ['Biography', 'Experience', 'Education', 'Projects', 'Publicati
         <h2>Experience</h2>
         <ProfileEntry name="Asleep" image="asleep.png" url="https://www.asleep.ai/en/home" period="Nov 2023 – Present" detail="MLOps Engineer">
           <p>
-            <strong>Shorter waits for Matter commands in one tested setup.</strong>
-            I <a href="/projects/#matter-compatibility">diagnosed a compatibility problem</a>
+            I work across AI services, mobile SDKs and device integration. Our team builds the models and ships the apps.
+            I maintain <a href="/projects/#listener">Listener.AI</a>, a meeting tool a colleague started.
+          </p>
+          <p>
+            I <a href="/projects/#matter-compatibility">diagnosed a Matter compatibility problem</a>
             and verified faster command responses on one hub-and-curtain setup.
-          </p>
-          <p>
-            <strong>React Native apps can request native recording recovery in the foreground.</strong>
-            I <a href="https://github.com/asleep-ai/asleep-sdk-react-native/issues/72">reproduced the silent failure</a>
-            and <a href="https://github.com/asleep-ai/asleep-sdk-react-native/pull/73">exposed the existing native
-            <code>resumeTracking()</code> call through our React Native SDK</a>.
-            The bridge shipped in <a href="https://github.com/asleep-ai/asleep-sdk-react-native/releases/tag/v1.1.0">v1.1.0</a>.
-          </p>
-          <p>
-            <strong>Sleep questions reach a conversational coach.</strong>
-            I build and run the server behind <a href="https://play.google.com/store/apps/details?id=ai.asleep.android_aaron">SleepRoutine’s sleep coach</a>
-            and work on <a href="https://www.asleep.ai/product/sleephub">SleepHub’s</a> voice agents and device integration.
-            The models, apps and launches are a team effort.
-          </p>
-          <p>
-            <strong>Fewer factual errors in a blind summary comparison.</strong>
-            I <a href="https://github.com/asleep-ai/listener-ai/pull/261">replaced Listener.AI’s default summarizer</a>
-            after the comparison, for about a cent more per meeting, while preserving saved model choices.
-            A colleague built the original tool; I maintain and extend it.
-          </p>
-          <p>
-            <strong>Release notes arrive as a first draft across more than ten repositories.</strong>
-            Maintainers can start with a summary of the changes in a release. I built and rolled out the
-            <a href="https://github.com/asleep-ai/actions/tree/main/release-notes">GitHub Action</a> that writes it.
           </p>
         </ProfileEntry>
         <ProfileEntry name="TJLABS" image="tjlabs.png" url="https://www.tjlabscorp.com/" period="Mar 2020 – Oct 2023" detail="Indoor positioning and backend engineering">
@@ -134,11 +152,11 @@ const sections = ['Biography', 'Experience', 'Education', 'Projects', 'Publicati
       </section>
 
       <section id="projects">
-        <h2>Independent projects <a href="/projects/">All work</a></h2>
+        <h2>Independent projects</h2>
         <ProfileEntry name="HealthDrop" image="healthdrop.jpg" url="/healthdrop/">
           <p>
             Export Apple Health data as JSON. The <a href="https://github.com/keenranger/healthdrop-skills">OpenClaw skill</a>
-            can answer questions like “How much did I sleep on the nights after a run?”
+            lets you explore sleep, exercise and heart rate trends across weeks.
             <a href="https://apps.apple.com/us/app/healthdrop/id6772186624">View on the App Store</a>.
           </p>
         </ProfileEntry>
